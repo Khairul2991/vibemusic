@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Disc3, Pause, Play, SkipBack, SkipForward, SlidersHorizontal, Volume2 } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
+import { IconMorph, LiveEqBars, STUDIO_EASE, STUDIO_SPRING } from '../motion/primitives';
 
 function formatTime(totalSeconds: number): string {
   const clamped = Math.max(0, Math.floor(totalSeconds));
@@ -9,7 +11,11 @@ function formatTime(totalSeconds: number): string {
   return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 }
 
-export function HeroPlayerDeck() {
+interface HeroPlayerDeckProps {
+  isActive: boolean;
+}
+
+export function HeroPlayerDeck({ isActive }: HeroPlayerDeckProps) {
   const { t } = useLanguage();
   const tracks = t.hero.player.tracks;
   const [trackIdx, setTrackIdx] = useState(0);
@@ -19,9 +25,10 @@ export function HeroPlayerDeck() {
   const track = tracks[trackIdx] ?? tracks[0];
   const nextTrack = tracks[(trackIdx + 1) % tracks.length];
   const progressPct = Math.min(100, (elapsed / track.durationSec) * 100);
+  const activelyPlaying = isPlaying && isActive;
 
   useEffect(() => {
-    if (!isPlaying) return;
+    if (!activelyPlaying) return;
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -38,7 +45,7 @@ export function HeroPlayerDeck() {
     }, 1000);
 
     return () => window.clearInterval(timer);
-  }, [isPlaying, track.durationSec, tracks.length]);
+  }, [activelyPlaying, track.durationSec, tracks.length]);
 
   const handleSelectTrack = (idx: number) => {
     setTrackIdx(idx);
@@ -57,14 +64,14 @@ export function HeroPlayerDeck() {
 
   return (
     <div
-      className="w-full max-w-[496px] overflow-hidden rounded-[16px] border"
+      className="interactive-surface w-full max-w-[496px] overflow-hidden rounded-[16px] border"
       style={{
         backgroundColor: 'var(--surface-card)',
         borderColor: 'var(--border-strong)',
         boxShadow: 'var(--shadow-console)',
       }}
     >
-      {/* Top hardware status rail */}
+      {/* Top status rail with live equalizer bars */}
       <div
         className="flex items-center justify-between border-b px-4 py-2.5"
         style={{
@@ -72,12 +79,8 @@ export function HeroPlayerDeck() {
           borderColor: 'var(--border-hairline)',
         }}
       >
-        <div className="flex items-center gap-2">
-          <span
-            aria-hidden="true"
-            className="h-2 w-2 rounded-full"
-            style={{ backgroundColor: isPlaying ? 'var(--accent)' : 'var(--text-muted)' }}
-          />
+        <div className="flex items-center gap-2.5">
+          <LiveEqBars active={activelyPlaying} />
           <span className="text-[12px] font-medium text-[var(--text-secondary)]">
             {t.hero.player.nowPlaying}
           </span>
@@ -97,36 +100,54 @@ export function HeroPlayerDeck() {
               backgroundColor: 'var(--surface-raised)',
             }}
           >
-            <img
-              src={track.cover}
-              alt={track.coverAlt}
-              width={124}
-              height={124}
-              className="h-full w-full object-cover"
-            />
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.img
+                key={track.cover}
+                src={track.cover}
+                alt={track.coverAlt}
+                width={124}
+                height={124}
+                initial={{ opacity: 0, scale: 1.06 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.32, ease: STUDIO_EASE }}
+                className="h-full w-full object-cover"
+              />
+            </AnimatePresence>
           </div>
 
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[18px] sm:text-[20px] font-medium leading-snug text-[var(--text-primary)]">
-              {track.title}
-            </p>
-            <p className="mt-0.5 truncate text-[14px] text-[var(--text-secondary)]">
-              {track.artist}
-            </p>
-            <p className="mt-0.5 truncate text-[12px] text-[var(--text-muted)]">{track.album}</p>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={`${track.title}-${track.qualityLabel}`}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.22, ease: STUDIO_EASE }}
+              >
+                <p className="truncate text-[18px] sm:text-[20px] font-medium leading-snug text-[var(--text-primary)]">
+                  {track.title}
+                </p>
+                <p className="mt-0.5 truncate text-[14px] text-[var(--text-secondary)]">
+                  {track.artist}
+                </p>
+                <p className="mt-0.5 truncate text-[12px] text-[var(--text-muted)]">
+                  {track.album}
+                </p>
 
-            {/* Codec telemetry readout */}
-            <div
-              className="font-mono-tabular mt-3 inline-flex items-center gap-1.5 rounded-[4px] border px-2 py-0.5 text-[11px]"
-              style={{
-                backgroundColor: 'var(--surface-raised)',
-                borderColor: 'var(--border-hairline)',
-                color: 'var(--text-secondary)',
-              }}
-            >
-              <Disc3 size={12} strokeWidth={1.5} aria-hidden="true" />
-              <span>{track.qualityLabel}</span>
-            </div>
+                <div
+                  className="font-mono-tabular mt-3 inline-flex items-center gap-1.5 rounded-[4px] border px-2 py-0.5 text-[11px]"
+                  style={{
+                    backgroundColor: 'var(--surface-raised)',
+                    borderColor: 'var(--border-hairline)',
+                    color: 'var(--text-secondary)',
+                  }}
+                >
+                  <Disc3 size={12} strokeWidth={1.5} aria-hidden="true" />
+                  <span>{track.qualityLabel}</span>
+                </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
 
@@ -138,7 +159,7 @@ export function HeroPlayerDeck() {
               style={{ backgroundColor: 'var(--border-strong)' }}
             >
               <div
-                className="h-full rounded-full"
+                className="h-full rounded-full transition-[width] duration-300 ease-out"
                 style={{
                   width: `${progressPct}%`,
                   backgroundColor: 'var(--accent)',
@@ -169,38 +190,43 @@ export function HeroPlayerDeck() {
           </div>
 
           <div className="flex items-center gap-2">
-            <button
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.9 }}
               onClick={handlePrev}
               aria-label={t.hero.player.prevLabel}
               className="flex h-10 w-10 items-center justify-center rounded-lg transition-colors hover:bg-[var(--surface-raised)] cursor-pointer"
               style={{ color: 'var(--text-secondary)' }}
             >
               <SkipBack size={18} strokeWidth={1.5} aria-hidden="true" />
-            </button>
+            </motion.button>
 
-            <button
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.92 }}
               onClick={() => setIsPlaying((p) => !p)}
               aria-label={isPlaying ? t.hero.player.pauseLabel : t.hero.player.playLabel}
               className="studio-btn-primary flex h-11 w-11 items-center justify-center rounded-full cursor-pointer"
             >
-              {isPlaying ? (
-                <Pause size={18} strokeWidth={1.75} aria-hidden="true" />
-              ) : (
-                <Play size={18} strokeWidth={1.75} className="translate-x-[1px]" aria-hidden="true" />
-              )}
-            </button>
+              <IconMorph iconKey={isPlaying ? 'pause' : 'play'}>
+                {isPlaying ? (
+                  <Pause size={18} strokeWidth={1.75} aria-hidden="true" />
+                ) : (
+                  <Play size={18} strokeWidth={1.75} className="translate-x-[1px]" aria-hidden="true" />
+                )}
+              </IconMorph>
+            </motion.button>
 
-            <button
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.9 }}
               onClick={handleNext}
               aria-label={t.hero.player.nextLabel}
               className="flex h-10 w-10 items-center justify-center rounded-lg transition-colors hover:bg-[var(--surface-raised)] cursor-pointer"
               style={{ color: 'var(--text-secondary)' }}
             >
               <SkipForward size={18} strokeWidth={1.5} aria-hidden="true" />
-            </button>
+            </motion.button>
           </div>
 
           <div className="flex items-center gap-1.5 text-[var(--text-muted)]">
@@ -209,7 +235,7 @@ export function HeroPlayerDeck() {
           </div>
         </div>
 
-        {/* Clickable 3-track studio sleeve shelf (desktop & tablet) */}
+        {/* Clickable 3-track studio sleeve shelf with gliding active outline */}
         <div
           className="mt-4 hidden sm:grid grid-cols-3 gap-2 border-t pt-3.5"
           style={{ borderColor: 'var(--border-hairline)' }}
@@ -217,25 +243,37 @@ export function HeroPlayerDeck() {
           {tracks.map((item, idx) => {
             const selected = idx === trackIdx;
             return (
-              <button
+              <motion.button
                 key={item.title}
                 type="button"
+                whileTap={{ scale: 0.97 }}
                 onClick={() => handleSelectTrack(idx)}
-                className="flex items-center gap-2 rounded-[8px] border p-1.5 text-left transition-colors cursor-pointer"
+                className="relative flex items-center gap-2 rounded-[8px] border p-1.5 text-left transition-colors hover:bg-[var(--surface-raised)] cursor-pointer"
                 style={{
-                  backgroundColor: selected ? 'var(--surface-raised)' : 'transparent',
-                  borderColor: selected ? 'var(--accent)' : 'var(--border-hairline)',
+                  borderColor: 'var(--border-hairline)',
                 }}
               >
+                {selected && (
+                  <motion.span
+                    layoutId="hero-track-active"
+                    transition={STUDIO_SPRING}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 rounded-[8px] border"
+                    style={{
+                      backgroundColor: 'var(--surface-raised)',
+                      borderColor: 'var(--accent)',
+                    }}
+                  />
+                )}
                 <img
                   src={item.cover}
                   alt=""
                   aria-hidden="true"
                   width={28}
                   height={28}
-                  className="h-7 w-7 shrink-0 rounded-[4px] object-cover"
+                  className="relative z-10 h-7 w-7 shrink-0 rounded-[4px] object-cover"
                 />
-                <div className="min-w-0">
+                <div className="relative z-10 min-w-0">
                   <p className="truncate text-[11px] font-medium text-[var(--text-primary)]">
                     {item.title}
                   </p>
@@ -243,13 +281,13 @@ export function HeroPlayerDeck() {
                     {formatTime(item.durationSec)}
                   </p>
                 </div>
-              </button>
+              </motion.button>
             );
           })}
         </div>
       </div>
 
-      {/* Signature docked MiniPlayer bar with 2px sky-blue telemetry rail along top hairline */}
+      {/* Signature docked MiniPlayer bar with 2px sky-blue telemetry rail */}
       <div
         className="relative border-t px-4 py-2.5"
         style={{
@@ -259,7 +297,7 @@ export function HeroPlayerDeck() {
       >
         <div
           aria-hidden="true"
-          className="absolute left-0 top-0 h-[2px] transition-all"
+          className="absolute left-0 top-0 h-[2px] transition-[width] duration-300 ease-out"
           style={{
             width: `${progressPct}%`,
             backgroundColor: 'var(--accent)',
@@ -284,8 +322,9 @@ export function HeroPlayerDeck() {
               </p>
             </div>
           </div>
-          <button
+          <motion.button
             type="button"
+            whileTap={{ scale: 0.94 }}
             onClick={handleNext}
             className="font-mono-tabular shrink-0 rounded-[6px] border px-2 py-1 text-[11px] transition-colors hover:bg-[var(--surface-raised)] cursor-pointer"
             style={{
@@ -294,7 +333,7 @@ export function HeroPlayerDeck() {
             }}
           >
             {formatTime(nextTrack.durationSec)}
-          </button>
+          </motion.button>
         </div>
       </div>
     </div>

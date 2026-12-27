@@ -1,7 +1,9 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Check, Copy, Mail } from 'lucide-react';
 import { buildMailtoHref, SITE_CONFIG } from '../config/site';
 import { useLanguage } from '../i18n/LanguageContext';
+import { IconMorph, STUDIO_EASE } from '../motion/primitives';
 
 interface FieldErrors {
   subject?: string;
@@ -99,14 +101,14 @@ export function ContactForm({ presetSubject }: ContactFormProps) {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="w-full rounded-[16px] border p-4 sm:p-6"
+      className="interactive-surface w-full rounded-[16px] border p-4 sm:p-6"
       style={{
         backgroundColor: 'var(--surface-card)',
         borderColor: 'var(--border-strong)',
         boxShadow: 'var(--shadow-console)',
       }}
     >
-      {/* Optional Name & Reply-to Email row */}
+      {/* Optional Name & Email row */}
       <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5">
         <div>
           <div className="mb-1 flex items-center justify-between">
@@ -125,7 +127,7 @@ export function ContactForm({ presetSubject }: ContactFormProps) {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder={f.namePlaceholder}
-            className="h-10 w-full rounded-[8px] border px-3 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+            className="h-10 w-full rounded-[8px] border px-3 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors"
             style={{
               backgroundColor: 'var(--surface-raised)',
               borderColor: 'var(--border-hairline)',
@@ -163,17 +165,28 @@ export function ContactForm({ presetSubject }: ContactFormProps) {
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? 'contact-email-error' : undefined}
             placeholder={f.emailPlaceholder}
-            className="h-10 w-full rounded-[8px] border px-3 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+            className="h-10 w-full rounded-[8px] border px-3 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors"
             style={{
               backgroundColor: 'var(--surface-raised)',
               borderColor: errors.email ? 'var(--negative)' : 'var(--border-hairline)',
             }}
           />
-          {errors.email && (
-            <p id="contact-email-error" role="alert" className="mt-1 text-[12px]" style={{ color: 'var(--negative)' }}>
-              {errors.email}
-            </p>
-          )}
+          <AnimatePresence>
+            {errors.email && (
+              <motion.p
+                id="contact-email-error"
+                role="alert"
+                initial={{ opacity: 0, y: -4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.16, ease: STUDIO_EASE }}
+                className="mt-1 text-[12px]"
+                style={{ color: 'var(--negative)' }}
+              >
+                {errors.email}
+              </motion.p>
+            )}
+          </AnimatePresence>
         </div>
       </div>
 
@@ -203,17 +216,28 @@ export function ContactForm({ presetSubject }: ContactFormProps) {
           aria-invalid={Boolean(errors.subject)}
           aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
           placeholder={f.subjectPlaceholder}
-          className="h-10 w-full rounded-[8px] border px-3 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+          className="h-10 w-full rounded-[8px] border px-3 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors"
           style={{
             backgroundColor: 'var(--surface-raised)',
             borderColor: errors.subject ? 'var(--negative)' : 'var(--border-hairline)',
           }}
         />
-        {errors.subject && (
-          <p id="contact-subject-error" role="alert" className="mt-1 text-[12px]" style={{ color: 'var(--negative)' }}>
-            {errors.subject}
-          </p>
-        )}
+        <AnimatePresence>
+          {errors.subject && (
+            <motion.p
+              id="contact-subject-error"
+              role="alert"
+              initial={{ opacity: 0, y: -4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.16, ease: STUDIO_EASE }}
+              className="mt-1 text-[12px]"
+              style={{ color: 'var(--negative)' }}
+            >
+              {errors.subject}
+            </motion.p>
+          )}
+        </AnimatePresence>
       </div>
 
       {/* Required Message */}
@@ -242,17 +266,28 @@ export function ContactForm({ presetSubject }: ContactFormProps) {
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? 'contact-message-error' : undefined}
           placeholder={f.messagePlaceholder}
-          className="w-full resize-none rounded-[8px] border px-3 py-2.5 text-[14px] leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+          className="w-full resize-none rounded-[8px] border px-3 py-2.5 text-[14px] leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors"
           style={{
             backgroundColor: 'var(--surface-raised)',
             borderColor: errors.message ? 'var(--negative)' : 'var(--border-hairline)',
           }}
         />
-        {errors.message && (
-          <p id="contact-message-error" role="alert" className="mt-1 text-[12px]" style={{ color: 'var(--negative)' }}>
-            {errors.message}
-          </p>
-        )}
+        <AnimatePresence>
+          {errors.message && (
+            <motion.p
+              id="contact-message-error"
+              role="alert"
+              initial={{ opacity: 0, y: -4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.16, ease: STUDIO_EASE }}
+              className="mt-1 text-[12px]"
+              style={{ color: 'var(--negative)' }}
+            >
+              {errors.message}
+            </motion.p>
+          )}
+        </AnimatePresence>
       </div>
 
       {/* Actions */}
@@ -261,7 +296,7 @@ export function ContactForm({ presetSubject }: ContactFormProps) {
           type="submit"
           className="studio-btn-primary inline-flex h-11 items-center gap-2 rounded-[8px] px-5 text-[14px] font-medium cursor-pointer"
         >
-          <Mail size={16} strokeWidth={1.5} aria-hidden="true" />
+          <Mail size={16} strokeWidth={1.5} className="icon-nudge-right" aria-hidden="true" />
           <span>{f.submitCta}</span>
         </button>
 
@@ -270,29 +305,37 @@ export function ContactForm({ presetSubject }: ContactFormProps) {
           onClick={handleCopyComposed}
           className="studio-btn-secondary inline-flex h-11 items-center gap-2 rounded-[8px] px-4 text-[13px] font-medium cursor-pointer"
         >
-          {copiedMessage ? (
-            <Check size={15} strokeWidth={1.75} style={{ color: 'var(--positive)' }} aria-hidden="true" />
-          ) : (
-            <Copy size={15} strokeWidth={1.5} aria-hidden="true" />
-          )}
+          <IconMorph iconKey={copiedMessage ? 'copied' : 'copy'}>
+            {copiedMessage ? (
+              <Check size={15} strokeWidth={1.75} style={{ color: 'var(--positive)' }} aria-hidden="true" />
+            ) : (
+              <Copy size={15} strokeWidth={1.5} aria-hidden="true" />
+            )}
+          </IconMorph>
           <span>{copiedMessage ? f.copiedMessage : f.copyMessageCta}</span>
         </button>
       </div>
 
-      {openedNotice && (
-        <p
-          role="status"
-          aria-live="polite"
-          className="mt-3 rounded-[8px] border px-3 py-2 text-[12px] leading-relaxed"
-          style={{
-            backgroundColor: 'var(--positive-muted)',
-            borderColor: 'var(--border-hairline)',
-            color: 'var(--text-primary)',
-          }}
-        >
-          {f.openedHint}
-        </p>
-      )}
+      <AnimatePresence>
+        {openedNotice && (
+          <motion.p
+            role="status"
+            aria-live="polite"
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.22, ease: STUDIO_EASE }}
+            className="mt-3 rounded-[8px] border px-3 py-2 text-[12px] leading-relaxed"
+            style={{
+              backgroundColor: 'var(--positive-muted)',
+              borderColor: 'var(--border-hairline)',
+              color: 'var(--text-primary)',
+            }}
+          >
+            {f.openedHint}
+          </motion.p>
+        )}
+      </AnimatePresence>
     </form>
   );
 }

@@ -1,16 +1,19 @@
 import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, Moon, Sun, X, Download } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useTheme } from '../theme/ThemeContext';
+import { IconMorph, STUDIO_EASE, STUDIO_SPRING } from '../motion/primitives';
 import { VibeLogoMark } from './VibeLogoMark';
 
 interface StudioHeaderProps {
   activeSection: string;
+  scrollProgress: number;
   onNavigate: (sectionId: string) => void;
 }
 
-export function StudioHeader({ activeSection, onNavigate }: StudioHeaderProps) {
+export function StudioHeader({ activeSection, scrollProgress, onNavigate }: StudioHeaderProps) {
   const { theme, toggleTheme } = useTheme();
   const { lang, setLang, t } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -36,19 +39,22 @@ export function StudioHeader({ activeSection, onNavigate }: StudioHeaderProps) {
       }}
     >
       <div className="mx-auto flex h-full max-w-[1360px] items-center justify-between px-4 sm:px-6 lg:px-12">
-        {/* Brand lockup */}
-        <button
+        {/* Brand lockup with subtle tactile tap */}
+        <motion.button
           type="button"
+          whileTap={{ scale: 0.97 }}
           onClick={() => handleLinkClick('hero')}
-          className="flex items-center gap-2.5 rounded-lg py-1.5 pr-2 text-left transition-opacity hover:opacity-90 cursor-pointer"
+          className="group flex items-center gap-2.5 rounded-lg py-1.5 pr-2 text-left transition-opacity hover:opacity-90 cursor-pointer"
         >
-          <VibeLogoMark size={24} className="shrink-0 text-[var(--text-primary)]" />
+          <span className="inline-flex transition-transform duration-300 group-hover:rotate-[-10deg]">
+            <VibeLogoMark size={24} className="shrink-0 text-[var(--text-primary)]" />
+          </span>
           <span className="text-[16px] font-semibold tracking-[-0.015em] text-[var(--text-primary)]">
             {SITE_CONFIG.appName}
           </span>
-        </button>
+        </motion.button>
 
-        {/* Quiet center links */}
+        {/* Quiet center links with shared-element gliding indicator */}
         <nav aria-label="Primary" className="hidden md:flex items-center gap-1">
           {navLinks.map((item) => {
             const isActive = activeSection === item.id;
@@ -57,17 +63,27 @@ export function StudioHeader({ activeSection, onNavigate }: StudioHeaderProps) {
                 key={item.id}
                 type="button"
                 onClick={() => handleLinkClick(item.id)}
-                className="relative flex h-9 items-center rounded-lg px-3 text-[14px] font-medium transition-colors cursor-pointer"
+                className="relative flex h-9 items-center rounded-lg px-3.5 text-[14px] font-medium transition-colors hover:text-[var(--text-primary)] cursor-pointer"
                 style={{
                   color: isActive ? 'var(--text-primary)' : 'var(--text-secondary)',
-                  backgroundColor: isActive ? 'var(--surface-raised)' : 'transparent',
                 }}
               >
-                {item.label}
                 {isActive && (
-                  <span
+                  <motion.span
+                    layoutId="header-nav-bg"
+                    transition={STUDIO_SPRING}
                     aria-hidden="true"
-                    className="absolute bottom-0 left-3 right-3 h-[2px] rounded-full"
+                    className="absolute inset-0 rounded-lg"
+                    style={{ backgroundColor: 'var(--surface-raised)' }}
+                  />
+                )}
+                <span className="relative z-10">{item.label}</span>
+                {isActive && (
+                  <motion.span
+                    layoutId="header-nav-underline"
+                    transition={STUDIO_SPRING}
+                    aria-hidden="true"
+                    className="absolute bottom-0 left-3.5 right-3.5 z-10 h-[2px] rounded-full"
                     style={{ backgroundColor: 'var(--accent)' }}
                   />
                 )}
@@ -76,13 +92,13 @@ export function StudioHeader({ activeSection, onNavigate }: StudioHeaderProps) {
           })}
         </nav>
 
-        {/* Right controls: EN/ID switch, theme toggle, primary Download CTA */}
+        {/* Right controls: gliding EN/ID pill, rotating theme toggle, primary Download CTA */}
         <div className="flex items-center gap-2">
-          {/* Language segmented switch */}
+          {/* Language segmented switch with gliding pill */}
           <div
             role="group"
             aria-label={t.nav.languageLabel}
-            className="flex h-9 items-center rounded-lg border p-0.5"
+            className="relative flex h-9 items-center rounded-lg border p-0.5"
             style={{
               backgroundColor: 'var(--surface-card)',
               borderColor: 'var(--border-hairline)',
@@ -96,36 +112,47 @@ export function StudioHeader({ activeSection, onNavigate }: StudioHeaderProps) {
                   type="button"
                   onClick={() => setLang(code)}
                   aria-pressed={selected}
-                  className="font-mono-tabular flex h-7 min-w-[34px] items-center justify-center rounded-[6px] px-2 text-[12px] font-medium transition-colors cursor-pointer"
+                  className="font-mono-tabular relative flex h-7 min-w-[34px] items-center justify-center rounded-[6px] px-2 text-[12px] font-medium transition-colors cursor-pointer"
                   style={{
-                    backgroundColor: selected ? 'var(--surface-raised)' : 'transparent',
                     color: selected ? 'var(--text-primary)' : 'var(--text-muted)',
                   }}
                 >
-                  {code === 'en' ? 'EN' : 'ID'}
+                  {selected && (
+                    <motion.span
+                      layoutId="lang-switch-pill"
+                      transition={STUDIO_SPRING}
+                      aria-hidden="true"
+                      className="absolute inset-0 rounded-[6px]"
+                      style={{ backgroundColor: 'var(--surface-raised)' }}
+                    />
+                  )}
+                  <span className="relative z-10">{code === 'en' ? 'EN' : 'ID'}</span>
                 </button>
               );
             })}
           </div>
 
-          {/* Dark / Light toggle */}
-          <button
+          {/* Dark / Light toggle with rotating sun/moon morph */}
+          <motion.button
             type="button"
+            whileTap={{ scale: 0.92 }}
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? t.nav.switchToLight : t.nav.switchToDark}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border transition-colors cursor-pointer"
+            className="interactive-surface flex h-9 w-9 items-center justify-center rounded-lg border cursor-pointer"
             style={{
               backgroundColor: 'var(--surface-card)',
               borderColor: 'var(--border-hairline)',
               color: 'var(--text-secondary)',
             }}
           >
-            {theme === 'dark' ? (
-              <Sun size={18} strokeWidth={1.5} aria-hidden="true" />
-            ) : (
-              <Moon size={18} strokeWidth={1.5} aria-hidden="true" />
-            )}
-          </button>
+            <IconMorph iconKey={theme} rotate>
+              {theme === 'dark' ? (
+                <Sun size={18} strokeWidth={1.5} aria-hidden="true" />
+              ) : (
+                <Moon size={18} strokeWidth={1.5} aria-hidden="true" />
+              )}
+            </IconMorph>
+          </motion.button>
 
           {/* Desktop primary header action */}
           <button
@@ -133,13 +160,14 @@ export function StudioHeader({ activeSection, onNavigate }: StudioHeaderProps) {
             onClick={() => handleLinkClick('download')}
             className="studio-btn-primary hidden sm:inline-flex h-9 items-center gap-2 rounded-lg px-3.5 text-[13px] font-medium cursor-pointer"
           >
-            <Download size={15} strokeWidth={1.5} aria-hidden="true" />
+            <Download size={15} strokeWidth={1.5} className="icon-nudge-down" aria-hidden="true" />
             <span>{t.nav.download}</span>
           </button>
 
           {/* Mobile menu toggle */}
-          <button
+          <motion.button
             type="button"
+            whileTap={{ scale: 0.92 }}
             onClick={() => setMobileOpen((v) => !v)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
@@ -150,53 +178,78 @@ export function StudioHeader({ activeSection, onNavigate }: StudioHeaderProps) {
               color: 'var(--text-primary)',
             }}
           >
-            {mobileOpen ? (
-              <X size={18} strokeWidth={1.5} aria-hidden="true" />
-            ) : (
-              <Menu size={18} strokeWidth={1.5} aria-hidden="true" />
-            )}
-          </button>
+            <IconMorph iconKey={mobileOpen ? 'close' : 'open'} rotate>
+              {mobileOpen ? (
+                <X size={18} strokeWidth={1.5} aria-hidden="true" />
+              ) : (
+                <Menu size={18} strokeWidth={1.5} aria-hidden="true" />
+              )}
+            </IconMorph>
+          </motion.button>
         </div>
       </div>
 
-      {/* Mobile navigation dropdown */}
-      {mobileOpen && (
+      {/* Razor-sharp 2px live scroll progress rail along header bottom hairline */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] overflow-hidden"
+      >
         <div
-          className="md:hidden border-b px-4 py-3"
+          className="h-full w-full origin-left transition-transform duration-150 ease-out"
           style={{
-            backgroundColor: 'var(--surface-card)',
-            borderColor: 'var(--border-hairline)',
-            boxShadow: 'var(--shadow-soft)',
+            transform: `scaleX(${scrollProgress})`,
+            backgroundColor: 'var(--accent)',
           }}
-        >
-          <nav aria-label="Mobile" className="flex flex-col gap-1">
-            {t.nav.sections.map((section) => {
-              const isActive = activeSection === section.id;
-              return (
-                <button
-                  key={section.id}
-                  type="button"
-                  onClick={() => handleLinkClick(section.id)}
-                  className="flex h-11 items-center justify-between rounded-lg px-3 text-left text-[15px] font-medium cursor-pointer"
-                  style={{
-                    backgroundColor: isActive ? 'var(--surface-raised)' : 'transparent',
-                    color: isActive ? 'var(--text-primary)' : 'var(--text-secondary)',
-                  }}
-                >
-                  <span>{section.label}</span>
-                  {isActive && (
-                    <span
-                      aria-hidden="true"
-                      className="h-1.5 w-1.5 rounded-full"
-                      style={{ backgroundColor: 'var(--accent)' }}
-                    />
-                  )}
-                </button>
-              );
-            })}
-          </nav>
-        </div>
-      )}
+        />
+      </div>
+
+      {/* Smooth mobile navigation drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.22, ease: STUDIO_EASE }}
+            className="md:hidden border-b px-4 py-3"
+            style={{
+              backgroundColor: 'var(--surface-card)',
+              borderColor: 'var(--border-hairline)',
+              boxShadow: 'var(--shadow-soft)',
+            }}
+          >
+            <nav aria-label="Mobile" className="flex flex-col gap-1">
+              {t.nav.sections.map((section, idx) => {
+                const isActive = activeSection === section.id;
+                return (
+                  <motion.button
+                    key={section.id}
+                    type="button"
+                    initial={{ opacity: 0, x: -8 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.2, delay: idx * 0.03, ease: STUDIO_EASE }}
+                    onClick={() => handleLinkClick(section.id)}
+                    className="flex h-11 items-center justify-between rounded-lg px-3 text-left text-[15px] font-medium cursor-pointer"
+                    style={{
+                      backgroundColor: isActive ? 'var(--surface-raised)' : 'transparent',
+                      color: isActive ? 'var(--text-primary)' : 'var(--text-secondary)',
+                    }}
+                  >
+                    <span>{section.label}</span>
+                    {isActive && (
+                      <span
+                        aria-hidden="true"
+                        className="h-1.5 w-1.5 rounded-full"
+                        style={{ backgroundColor: 'var(--accent)' }}
+                      />
+                    )}
+                  </motion.button>
+                );
+              })}
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 import { ThemeProvider } from './theme/ThemeContext';
 import { StudioHeader } from './components/StudioHeader';
@@ -16,6 +17,7 @@ function LandingShell() {
   const { t } = useLanguage();
   const containerRef = useRef<HTMLElement | null>(null);
   const [activeSection, setActiveSection] = useState<string>('hero');
+  const [scrollProgress, setScrollProgress] = useState<number>(0);
 
   const scrollToSection = useCallback((sectionId: string) => {
     const target = document.getElementById(sectionId);
@@ -23,7 +25,7 @@ function LandingShell() {
     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, []);
 
-  // Track which full-viewport slide is currently active
+  // Track which full-viewport slide is active + continuous scroll progress for top progress rail
   useEffect(() => {
     const root = containerRef.current;
     if (!root) return;
@@ -31,12 +33,12 @@ function LandingShell() {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.45) {
             setActiveSection(entry.target.id);
           }
         }
       },
-      { root, threshold: [0.55] },
+      { root, threshold: [0.45, 0.65] },
     );
 
     for (const id of SECTION_IDS) {
@@ -44,7 +46,24 @@ function LandingShell() {
       if (el) observer.observe(el);
     }
 
-    return () => observer.disconnect();
+    let rafId: number | null = null;
+    const handleScroll = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        const maxScroll = root.scrollHeight - root.clientHeight;
+        if (maxScroll > 0) {
+          setScrollProgress(Math.min(1, Math.max(0, root.scrollTop / maxScroll)));
+        }
+      });
+    };
+
+    root.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      root.removeEventListener('scroll', handleScroll);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   // Keyboard navigation between slides (safely bypassed inside form controls)
@@ -91,16 +110,20 @@ function LandingShell() {
         {t.meta.skipToContent}
       </a>
 
-      <StudioHeader activeSection={activeSection} onNavigate={scrollToSection} />
+      <StudioHeader
+        activeSection={activeSection}
+        scrollProgress={scrollProgress}
+        onNavigate={scrollToSection}
+      />
       <SectionRail activeSection={activeSection} onNavigate={scrollToSection} />
 
       <main ref={containerRef} className="snap-container">
-        <HeroSection onExplore={() => scrollToSection('audio')} />
-        <AudioEngineSection />
-        <LyricsDiscoverySection />
-        <PrivacySyncSection />
-        <DownloadSection />
-        <ContactFooterSection />
+        <HeroSection isActive={activeSection === 'hero'} onExplore={() => scrollToSection('audio')} />
+        <AudioEngineSection isActive={activeSection === 'audio'} />
+        <LyricsDiscoverySection isActive={activeSection === 'lyrics'} />
+        <PrivacySyncSection isActive={activeSection === 'privacy'} />
+        <DownloadSection isActive={activeSection === 'download'} />
+        <ContactFooterSection isActive={activeSection === 'contact'} />
       </main>
     </>
   );
@@ -108,11 +131,13 @@ function LandingShell() {
 
 export function App() {
   return (
-    <ThemeProvider>
-      <LanguageProvider>
-        <LandingShell />
-      </LanguageProvider>
-    </ThemeProvider>
+    <MotionConfig reducedMotion="user">
+      <ThemeProvider>
+        <LanguageProvider>
+          <LandingShell />
+        </LanguageProvider>
+      </ThemeProvider>
+    </MotionConfig>
   );
 }
 

@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { RotateCcw } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import type { EqPresetCopy } from '../i18n/types';
+import { STUDIO_EASE, STUDIO_SPRING } from '../motion/primitives';
 
 const BAND_KEYS = ['deepBass', 'bass', 'vocals', 'clarity', 'treble'] as const;
 
@@ -18,7 +20,11 @@ function formatDb(val: number): string {
   return `${rounded > 0 ? '+' : ''}${rounded.toFixed(1)} dB`;
 }
 
-export function VibeEqOscilloscope() {
+interface VibeEqOscilloscopeProps {
+  isActive: boolean;
+}
+
+export function VibeEqOscilloscope({ isActive }: VibeEqOscilloscopeProps) {
   const { t } = useLanguage();
   const [activePreset, setActivePreset] = useState<EqPresetCopy['id'] | 'custom'>('studio');
   const [gains, setGains] = useState<number[]>(PRESET_CURVES.studio);
@@ -82,6 +88,7 @@ export function VibeEqOscilloscope() {
         x: padX + ratio * (usableW - 10),
         h: barH,
         y: height - padY - barH,
+        delayMs: (i % 8) * 140,
       };
     });
 
@@ -92,7 +99,7 @@ export function VibeEqOscilloscope() {
 
   return (
     <div
-      className="w-full overflow-hidden rounded-[16px] border"
+      className="interactive-surface w-full overflow-hidden rounded-[16px] border"
       style={{
         backgroundColor: 'var(--surface-card)',
         borderColor: 'var(--border-strong)',
@@ -125,46 +132,65 @@ export function VibeEqOscilloscope() {
           >
             {t.audio.eq.balanceLabel} {formatDb(preampDb)}
           </span>
-          <button
+          <motion.button
             type="button"
+            whileTap={{ scale: 0.93 }}
             onClick={() => selectPreset('flat')}
             aria-label={t.audio.eq.resetLabel}
-            className="flex h-7 items-center gap-1 rounded-[6px] border px-2 text-[12px] transition-colors hover:bg-[var(--surface-raised)] cursor-pointer"
+            className="group flex h-7 items-center gap-1 rounded-[6px] border px-2 text-[12px] transition-colors hover:bg-[var(--surface-raised)] cursor-pointer"
             style={{
               borderColor: 'var(--border-hairline)',
               color: 'var(--text-secondary)',
             }}
           >
-            <RotateCcw size={13} strokeWidth={1.5} aria-hidden="true" />
+            <RotateCcw
+              size={13}
+              strokeWidth={1.5}
+              className="transition-transform duration-300 group-hover:-rotate-45"
+              aria-hidden="true"
+            />
             <span>{t.audio.eq.resetLabel}</span>
-          </button>
+          </motion.button>
         </div>
       </div>
 
-      {/* Preset row */}
+      {/* Preset row with shared-element gliding pill */}
       <div className="flex flex-wrap items-center gap-1.5 px-4 sm:px-5 pt-3">
         {t.audio.eq.presets.map((preset) => {
           const isSelected = activePreset === preset.id;
           return (
-            <button
+            <motion.button
               key={preset.id}
               type="button"
+              whileTap={{ scale: 0.96 }}
               onClick={() => selectPreset(preset.id)}
               aria-pressed={isSelected}
-              className="h-8 rounded-[8px] border px-3 text-[12px] font-medium transition-colors cursor-pointer"
+              className="relative h-8 rounded-[8px] border px-3 text-[12px] font-medium transition-colors cursor-pointer"
               style={{
-                backgroundColor: isSelected ? 'var(--accent-muted)' : 'var(--surface-raised)',
-                borderColor: isSelected ? 'var(--accent)' : 'var(--border-hairline)',
+                backgroundColor: 'var(--surface-raised)',
+                borderColor: 'var(--border-hairline)',
                 color: isSelected ? 'var(--text-primary)' : 'var(--text-secondary)',
               }}
             >
-              {preset.label}
-            </button>
+              {isSelected && (
+                <motion.span
+                  layoutId="eq-preset-pill"
+                  transition={STUDIO_SPRING}
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-[-1px] rounded-[8px] border"
+                  style={{
+                    backgroundColor: 'var(--accent-muted)',
+                    borderColor: 'var(--accent)',
+                  }}
+                />
+              )}
+              <span className="relative z-10">{preset.label}</span>
+            </motion.button>
           );
         })}
       </div>
 
-      {/* Wide oscilloscope canvas */}
+      {/* Wide oscilloscope canvas with morphing SVG curve + breathing 24-band spectrum */}
       <div className="px-4 sm:px-5 pt-3">
         <div
           className="overflow-hidden rounded-[10px] border"
@@ -177,9 +203,9 @@ export function VibeEqOscilloscope() {
             viewBox="0 0 560 168"
             className="block h-[120px] sm:h-[168px] w-full"
             role="img"
-            aria-label={`${t.audio.eq.title} parametric curve`}
+            aria-label={`${t.audio.eq.title} sound curve`}
           >
-            {/* Horizontal dB gridlines (+6, 0, -6) */}
+            {/* Horizontal reference gridlines */}
             {[28, 84, 140].map((y, idx) => (
               <line
                 key={y}
@@ -207,37 +233,44 @@ export function VibeEqOscilloscope() {
               />
             ))}
 
-            {/* 24-band spectrum meter bars */}
+            {/* 24-band breathing spectrum meter bars (pauses automatically when offscreen) */}
             {spectrumBars.map((bar, idx) => (
-              <rect
+              <motion.rect
                 key={idx}
                 x={bar.x}
-                y={bar.y}
                 width="10"
-                height={bar.h}
                 rx="2"
                 fill="var(--surface-raised)"
+                className={isActive ? 'spectrum-bar-live' : 'spectrum-bar-paused'}
+                style={{ animationDelay: `${bar.delayMs}ms` }}
+                animate={{ y: bar.y, height: bar.h }}
+                transition={STUDIO_SPRING}
               />
             ))}
 
-            {/* Quiet translucent fill under EQ curve */}
-            <path d={areaPath} fill="var(--accent-muted)" />
+            {/* Quiet translucent fill morphing under EQ curve */}
+            <motion.path
+              animate={{ d: areaPath }}
+              transition={STUDIO_SPRING}
+              fill="var(--accent-muted)"
+            />
 
-            {/* Crisp 2.2px sky-blue parametric curve */}
-            <path
-              d={curvePath}
+            {/* Crisp 2.2px sky-blue morphing curve */}
+            <motion.path
+              animate={{ d: curvePath }}
+              transition={STUDIO_SPRING}
               fill="none"
               stroke="var(--accent)"
               strokeWidth="2.2"
               strokeLinecap="round"
             />
 
-            {/* Equalizer band nodes */}
+            {/* Smoothly gliding equalizer band nodes */}
             {points.map((pt, idx) => (
-              <circle
+              <motion.circle
                 key={BAND_KEYS[idx]}
-                cx={pt.x}
-                cy={pt.y}
+                animate={{ cx: pt.x, cy: pt.y }}
+                transition={STUDIO_SPRING}
                 r="4.8"
                 fill="var(--surface-card)"
                 stroke="var(--accent)"
@@ -270,7 +303,7 @@ export function VibeEqOscilloscope() {
         ))}
       </div>
 
-      {/* Bottom DSP rack strip: Loudness profile + Gapless & Crossfade */}
+      {/* Bottom rack strip: gliding Loudness selector + Gapless & Crossfade */}
       <div
         className="hidden sm:flex flex-wrap items-center justify-between gap-3 border-t px-5 py-3"
         style={{
@@ -278,7 +311,6 @@ export function VibeEqOscilloscope() {
           borderColor: 'var(--border-hairline)',
         }}
       >
-        {/* Loudness selector */}
         <div className="flex items-center gap-2">
           <span className="text-[11px] text-[var(--text-muted)]">{t.audio.eq.loudnessLabel}</span>
           <div
@@ -296,23 +328,31 @@ export function VibeEqOscilloscope() {
                   type="button"
                   onClick={() => setLoudness(prof.id)}
                   aria-pressed={active}
-                  className="rounded-[5px] px-2 py-1 text-[11px] font-medium transition-colors cursor-pointer"
+                  className="relative rounded-[5px] px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer"
                   style={{
-                    backgroundColor: active ? 'var(--surface-raised)' : 'transparent',
                     color: active ? 'var(--text-primary)' : 'var(--text-muted)',
                   }}
                 >
-                  {prof.label}
+                  {active && (
+                    <motion.span
+                      layoutId="loudness-profile-pill"
+                      transition={STUDIO_SPRING}
+                      aria-hidden="true"
+                      className="absolute inset-0 rounded-[5px]"
+                      style={{ backgroundColor: 'var(--surface-raised)' }}
+                    />
+                  )}
+                  <span className="relative z-10">{prof.label}</span>
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* Gapless & Crossfade readout */}
         <div className="flex items-center gap-3">
-          <button
+          <motion.button
             type="button"
+            whileTap={{ scale: 0.95 }}
             onClick={() => setGapless((g) => !g)}
             aria-pressed={gapless}
             className="inline-flex h-7 items-center gap-1.5 rounded-[6px] border px-2.5 text-[11px] font-medium transition-colors cursor-pointer"
@@ -322,16 +362,19 @@ export function VibeEqOscilloscope() {
               color: gapless ? 'var(--text-primary)' : 'var(--text-muted)',
             }}
           >
-            <span
+            <motion.span
               aria-hidden="true"
+              animate={{ scale: gapless ? 1 : 0.75 }}
+              transition={STUDIO_SPRING}
               className="h-1.5 w-1.5 rounded-full"
               style={{ backgroundColor: gapless ? 'var(--accent)' : 'var(--text-muted)' }}
             />
             <span>{t.audio.eq.gaplessLabel}</span>
-          </button>
+          </motion.button>
 
-          <button
+          <motion.button
             type="button"
+            whileTap={{ scale: 0.95 }}
             onClick={() => setCrossfadeSec((s) => (s >= 12 ? 2 : s + 2))}
             className="font-mono-tabular inline-flex h-7 items-center gap-1.5 rounded-[6px] border px-2.5 text-[11px] transition-colors hover:bg-[var(--surface-raised)] cursor-pointer"
             style={{
@@ -341,11 +384,21 @@ export function VibeEqOscilloscope() {
             }}
           >
             <span>{t.audio.eq.crossfadeLabel}</span>
-            <span style={{ color: 'var(--accent)' }}>
-              {crossfadeSec}
-              {t.audio.eq.crossfadeUnit}
+            <span className="inline-flex min-w-[26px] justify-end overflow-hidden" style={{ color: 'var(--accent)' }}>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={crossfadeSec}
+                  initial={{ y: 6, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: -6, opacity: 0 }}
+                  transition={{ duration: 0.14, ease: STUDIO_EASE }}
+                >
+                  {crossfadeSec}
+                  {t.audio.eq.crossfadeUnit}
+                </motion.span>
+              </AnimatePresence>
             </span>
-          </button>
+          </motion.button>
         </div>
       </div>
     </div>

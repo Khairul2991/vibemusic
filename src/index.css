@@ -223,11 +223,16 @@
   border-radius: 999px;
   background: var(--accent);
   border: 2px solid var(--surface-card);
-  transition: transform 140ms var(--ease-studio);
+  transition: transform 160ms var(--ease-studio), box-shadow 160ms var(--ease-studio);
+}
+
+.studio-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.16);
+  box-shadow: 0 0 0 4px var(--accent-muted);
 }
 
 .studio-slider:active::-webkit-slider-thumb {
-  transform: scale(1.12);
+  transform: scale(1.22);
 }
 
 .studio-slider::-moz-range-track {
@@ -242,30 +247,81 @@
   border-radius: 999px;
   background: var(--accent);
   border: 2px solid var(--surface-card);
+  transition: transform 160ms var(--ease-studio), box-shadow 160ms var(--ease-studio);
 }
 
-/* Interactive tactile press step */
+/* Tactile buttons: stationary hitbox + crisp sheen sweep + inner icon micro-nudge */
+.studio-btn-primary,
+.studio-btn-secondary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
 .studio-btn-primary {
   background-color: var(--primary-btn-bg);
   color: var(--primary-btn-fg);
   border: 1px solid transparent;
-  transition: background-color 140ms var(--ease-studio), transform 140ms var(--ease-studio);
+  transition:
+    background-color 180ms var(--ease-studio),
+    box-shadow 220ms var(--ease-studio),
+    transform 140ms var(--ease-studio);
+}
+
+.studio-btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.28) 48%,
+    transparent 72%
+  );
+  transform: translateX(-125%);
+  transition: transform 520ms var(--ease-studio);
 }
 
 .studio-btn-primary:hover {
   background-color: var(--primary-btn-hover);
+  box-shadow: 0 8px 22px rgba(8, 13, 20, 0.22);
+}
+
+.studio-btn-primary:hover::after {
+  transform: translateX(125%);
 }
 
 .studio-btn-primary:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 .studio-btn-secondary {
   background-color: var(--surface-raised);
   color: var(--text-primary);
   border: 1px solid var(--border-hairline);
-  transition: background-color 140ms var(--ease-studio), border-color 140ms var(--ease-studio),
+  transition:
+    background-color 180ms var(--ease-studio),
+    border-color 180ms var(--ease-studio),
+    box-shadow 220ms var(--ease-studio),
     transform 140ms var(--ease-studio);
+}
+
+.studio-btn-secondary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 26%,
+    var(--accent-muted) 50%,
+    transparent 74%
+  );
+  transform: translateX(-125%);
+  transition: transform 520ms var(--ease-studio);
 }
 
 .studio-btn-secondary:hover {
@@ -273,8 +329,144 @@
   border-color: var(--border-strong);
 }
 
+.studio-btn-secondary:hover::after {
+  transform: translateX(125%);
+}
+
 .studio-btn-secondary:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
+}
+
+.studio-btn-primary > *,
+.studio-btn-secondary > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Directional icon nudges on hover (outer button stays completely still) */
+.icon-nudge-down,
+.icon-nudge-right,
+.icon-nudge-up-right {
+  transition: transform 220ms var(--ease-studio);
+}
+
+.group:hover .icon-nudge-down,
+.studio-btn-primary:hover .icon-nudge-down,
+.studio-btn-secondary:hover .icon-nudge-down {
+  transform: translateY(2px);
+}
+
+.group:hover .icon-nudge-right,
+.studio-btn-primary:hover .icon-nudge-right,
+.studio-btn-secondary:hover .icon-nudge-right {
+  transform: translateX(2px);
+}
+
+.group:hover .icon-nudge-up-right,
+.studio-btn-primary:hover .icon-nudge-up-right,
+.studio-btn-secondary:hover .icon-nudge-up-right {
+  transform: translate(2px, -2px);
+}
+
+/* Interactive audio-native keyframes (paused offscreen & under reduced-motion) */
+@keyframes eq-bar-dance {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  30% {
+    transform: scaleY(0.96);
+  }
+  60% {
+    transform: scaleY(0.5);
+  }
+  80% {
+    transform: scaleY(0.84);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom center;
+  transition: transform 200ms var(--ease-studio), background-color 200ms var(--ease-studio);
+}
+
+.eq-bar-live {
+  animation: eq-bar-dance 0.95s ease-in-out infinite;
+}
+
+@keyframes spectrum-breathe {
+  0%,
+  100% {
+    transform: scaleY(0.88);
+  }
+  50% {
+    transform: scaleY(1.06);
+  }
+}
+
+.spectrum-bar-live {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: spectrum-breathe 1.6s ease-in-out infinite;
+}
+
+.spectrum-bar-paused {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: none;
+}
+
+@keyframes shazam-ripple {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(2.25);
+    opacity: 0;
+  }
+}
+
+.shazam-ripple-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent);
+  pointer-events: none;
+  animation: shazam-ripple 1.25s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes flow-signal-travel {
+  0% {
+    transform: translateY(-6px);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+}
+
+.flow-signal-dot {
+  animation: flow-signal-travel 1.7s var(--ease-studio) infinite;
+}
+
+/* Subtle interactive surface border response on hover */
+.interactive-surface {
+  transition:
+    border-color 220ms var(--ease-studio),
+    background-color 220ms var(--ease-studio),
+    box-shadow 260ms var(--ease-studio);
+}
+
+.interactive-surface:hover {
+  border-color: var(--border-strong);
 }
 
 /* Short-screen landscape safety net (< 560px height) so inputs/buttons are never clipped */
@@ -298,16 +490,27 @@
   }
 }
 
-/* Respect prefers-reduced-motion */
+/* Respect prefers-reduced-motion: preserve clear color/opacity feedback while stopping spatial loops */
 @media (prefers-reduced-motion: reduce) {
   .snap-container {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+  .eq-bar-live,
+  .spectrum-bar-live,
+  .shazam-ripple-ring,
+  .flow-signal-dot {
+    animation: none !important;
+  }
+
+  .studio-btn-primary::after,
+  .studio-btn-secondary::after {
+    display: none;
+  }
+
+  .icon-nudge-down,
+  .icon-nudge-right,
+  .icon-nudge-up-right {
+    transform: none !important;
   }
 }

@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { AudioWaveform, Check, Languages, Type } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
+import { IconMorph, STUDIO_EASE, STUDIO_SPRING } from '../motion/primitives';
 
 export function SyncedLyricsStage() {
   const { t } = useLanguage();
@@ -22,7 +24,7 @@ export function SyncedLyricsStage() {
     timerRef.current = window.setTimeout(() => {
       setShazamState('matched');
       setActiveLineIdx(0);
-    }, 1400);
+    }, 1500);
   };
 
   const lines = t.lyrics.stage.lines;
@@ -35,14 +37,14 @@ export function SyncedLyricsStage() {
 
   return (
     <div
-      className="relative w-full overflow-hidden rounded-[16px] border"
+      className="interactive-surface relative w-full overflow-hidden rounded-[16px] border"
       style={{
         backgroundColor: 'var(--surface-card)',
         borderColor: 'var(--border-strong)',
         boxShadow: 'var(--shadow-console)',
       }}
     >
-      {/* Subtle Sleeve Tint backdrop strictly inside the lyrics stage (matching VibeMusic player mode) */}
+      {/* Subtle Sleeve Tint backdrop */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <img
           src="./assets/covers/cover-tokyo-rain.jpg"
@@ -79,8 +81,9 @@ export function SyncedLyricsStage() {
         </div>
 
         <div className="flex items-center gap-1.5">
-          <button
+          <motion.button
             type="button"
+            whileTap={{ scale: 0.95 }}
             onClick={() => setShowRomanization((v) => !v)}
             aria-pressed={showRomanization}
             className="inline-flex h-8 items-center gap-1.5 rounded-[8px] border px-2.5 text-[12px] font-medium transition-colors cursor-pointer"
@@ -92,10 +95,11 @@ export function SyncedLyricsStage() {
           >
             <Type size={13} strokeWidth={1.5} aria-hidden="true" />
             <span>{t.lyrics.stage.romanizeToggle}</span>
-          </button>
+          </motion.button>
 
-          <button
+          <motion.button
             type="button"
+            whileTap={{ scale: 0.95 }}
             onClick={() => setShowTranslation((v) => !v)}
             aria-pressed={showTranslation}
             className="inline-flex h-8 items-center gap-1.5 rounded-[8px] border px-2.5 text-[12px] font-medium transition-colors cursor-pointer"
@@ -107,34 +111,43 @@ export function SyncedLyricsStage() {
           >
             <Languages size={13} strokeWidth={1.5} aria-hidden="true" />
             <span>{t.lyrics.stage.translateToggle}</span>
-          </button>
+          </motion.button>
         </div>
       </div>
 
-      {/* Interactive synced lyric lines */}
+      {/* Interactive synced lyric lines with gliding active highlight */}
       <div className="relative z-10 flex flex-col gap-1.5 p-3 sm:p-5">
         {lines.map((line, idx) => {
           const isActive = idx === activeLineIdx;
           return (
-            <button
+            <motion.button
               key={line.time}
               type="button"
+              whileTap={{ scale: 0.99 }}
               onClick={() => setActiveLineIdx(idx)}
-              className={`${idx === 3 ? 'hidden sm:flex' : 'flex'} w-full items-start gap-3 rounded-[10px] border px-3.5 py-2 sm:py-2.5 text-left transition-colors cursor-pointer`}
-              style={{
-                backgroundColor: isActive ? 'var(--surface-raised)' : 'transparent',
-                borderColor: isActive ? 'var(--border-strong)' : 'transparent',
-              }}
+              className={`${idx === 3 ? 'hidden sm:flex' : 'flex'} relative w-full items-start gap-3 rounded-[10px] px-3.5 py-2 sm:py-2.5 text-left transition-colors cursor-pointer`}
             >
+              {isActive && (
+                <motion.span
+                  layoutId="active-lyric-bg"
+                  transition={STUDIO_SPRING}
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-[10px] border"
+                  style={{
+                    backgroundColor: 'var(--surface-raised)',
+                    borderColor: 'var(--border-strong)',
+                  }}
+                />
+              )}
               <span
-                className="font-mono-tabular mt-1 shrink-0 text-[11px]"
+                className="font-mono-tabular relative z-10 mt-1 shrink-0 text-[11px] transition-colors"
                 style={{ color: isActive ? 'var(--accent)' : 'var(--text-muted)' }}
               >
                 {line.time}
               </span>
-              <div className="min-w-0 flex-1">
+              <div className="relative z-10 min-w-0 flex-1">
                 <p
-                  className="text-[16px] sm:text-[19px] leading-snug transition-colors"
+                  className="text-[16px] sm:text-[19px] leading-snug transition-colors duration-200"
                   style={{
                     fontWeight: isActive ? 600 : 500,
                     color: isActive ? 'var(--text-primary)' : 'var(--text-muted)',
@@ -142,35 +155,45 @@ export function SyncedLyricsStage() {
                 >
                   {line.original}
                 </p>
-                {showRomanization && (
-                  <p
-                    className="mt-0.5 text-[12px] sm:text-[13px]"
-                    style={{
-                      color: isActive ? 'var(--accent)' : 'var(--text-muted)',
-                      opacity: isActive ? 1 : 0.75,
-                    }}
-                  >
-                    {line.romanized}
-                  </p>
-                )}
-                {showTranslation && (
-                  <p
-                    className="mt-0.5 text-[12px] sm:text-[13px]"
-                    style={{
-                      color: isActive ? 'var(--text-secondary)' : 'var(--text-muted)',
-                      opacity: isActive ? 1 : 0.72,
-                    }}
-                  >
-                    {line.translated}
-                  </p>
-                )}
+
+                <AnimatePresence initial={false}>
+                  {showRomanization && (
+                    <motion.p
+                      key="rom"
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: isActive ? 1 : 0.75, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.2, ease: STUDIO_EASE }}
+                      className="overflow-hidden text-[12px] sm:text-[13px]"
+                      style={{ color: isActive ? 'var(--accent)' : 'var(--text-muted)' }}
+                    >
+                      <span className="block pt-0.5">{line.romanized}</span>
+                    </motion.p>
+                  )}
+                </AnimatePresence>
+
+                <AnimatePresence initial={false}>
+                  {showTranslation && (
+                    <motion.p
+                      key="tr"
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: isActive ? 1 : 0.72, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.2, ease: STUDIO_EASE }}
+                      className="overflow-hidden text-[12px] sm:text-[13px]"
+                      style={{ color: isActive ? 'var(--text-secondary)' : 'var(--text-muted)' }}
+                    >
+                      <span className="block pt-0.5">{line.translated}</span>
+                    </motion.p>
+                  )}
+                </AnimatePresence>
               </div>
-            </button>
+            </motion.button>
           );
         })}
       </div>
 
-      {/* Interactive Shazam acoustic fingerprint bar */}
+      {/* Interactive Shazam acoustic scanner with concentric ripple rings */}
       <div
         className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-t px-4 py-3"
         style={{
@@ -178,21 +201,46 @@ export function SyncedLyricsStage() {
           borderColor: 'var(--border-hairline)',
         }}
       >
-        <div className="flex min-w-0 items-center gap-2.5">
-          {shazamState === 'matched' ? (
-            <Check size={15} strokeWidth={1.75} style={{ color: 'var(--positive)' }} aria-hidden="true" />
-          ) : (
-            <AudioWaveform
-              size={15}
-              strokeWidth={1.5}
-              style={{ color: shazamState === 'listening' ? 'var(--accent)' : 'var(--text-secondary)' }}
-              aria-hidden="true"
-            />
-          )}
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="relative flex h-7 w-7 shrink-0 items-center justify-center">
+            {shazamState === 'listening' && (
+              <>
+                <span aria-hidden="true" className="shazam-ripple-ring" />
+                <span
+                  aria-hidden="true"
+                  className="shazam-ripple-ring"
+                  style={{ animationDelay: '0.45s' }}
+                />
+              </>
+            )}
+            <IconMorph iconKey={shazamState}>
+              {shazamState === 'matched' ? (
+                <Check size={16} strokeWidth={2} style={{ color: 'var(--positive)' }} aria-hidden="true" />
+              ) : (
+                <AudioWaveform
+                  size={16}
+                  strokeWidth={1.5}
+                  style={{
+                    color: shazamState === 'listening' ? 'var(--accent)' : 'var(--text-secondary)',
+                  }}
+                  aria-hidden="true"
+                />
+              )}
+            </IconMorph>
+          </div>
           <div className="min-w-0">
-            <p className="truncate text-[12px] font-medium text-[var(--text-primary)]">
-              {shazamStatusText}
-            </p>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.p
+                key={shazamState}
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.18, ease: STUDIO_EASE }}
+                className="truncate text-[12px] font-medium text-[var(--text-primary)]"
+              >
+                {shazamStatusText}
+              </motion.p>
+            </AnimatePresence>
             <p className="font-mono-tabular hidden sm:block text-[11px] text-[var(--text-muted)]">
               {t.lyrics.stage.shazamDetail}
             </p>
