@@ -281,7 +281,7 @@ export const en: Dictionary = {
       title: 'Android',
       status: 'Available now',
       requirement: 'Android 7.0 or newer',
-      releaseMeta: 'Free download · v1.0',
+      releaseMeta: 'Free download · v1.0.0',
       summary: 'Download the Android app file (APK) with background playback, Android Auto for cars, and 4 home screen widgets.',
       cta: 'Download Android APK',
       highlights: [

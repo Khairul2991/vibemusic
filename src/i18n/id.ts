@@ -281,7 +281,7 @@ export const id: Dictionary = {
       title: 'Android',
       status: 'Tersedia sekarang',
       requirement: 'Android 7.0 ke atas',
-      releaseMeta: 'Unduh gratis · v1.0',
+      releaseMeta: 'Unduh gratis · v1.0.0',
       summary: 'Unduh file aplikasi Android (APK) lengkap dengan pemutaran layar mati, Android Auto untuk mobil, dan 4 widget layar utama.',
       cta: 'Unduh APK Android',
       highlights: [
