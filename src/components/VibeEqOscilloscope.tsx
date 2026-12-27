@@ -3,7 +3,7 @@ import { RotateCcw } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import type { EqPresetCopy } from '../i18n/types';
 
-const BANDS = ['60 Hz', '230 Hz', '910 Hz', '3.6 kHz', '14 kHz'] as const;
+const BAND_KEYS = ['deepBass', 'bass', 'vocals', 'clarity', 'treble'] as const;
 
 const PRESET_CURVES: Record<EqPresetCopy['id'], number[]> = {
   studio: [2.2, 0.6, -0.4, 1.8, 2.6],
@@ -123,7 +123,7 @@ export function VibeEqOscilloscope() {
               color: 'var(--text-secondary)',
             }}
           >
-            {t.audio.eq.preampLabel} {formatDb(preampDb)}
+            {t.audio.eq.balanceLabel} {formatDb(preampDb)}
           </span>
           <button
             type="button"
@@ -232,10 +232,10 @@ export function VibeEqOscilloscope() {
               strokeLinecap="round"
             />
 
-            {/* Parametric band nodes */}
+            {/* Equalizer band nodes */}
             {points.map((pt, idx) => (
               <circle
-                key={BANDS[idx]}
+                key={BAND_KEYS[idx]}
                 cx={pt.x}
                 cy={pt.y}
                 r="4.8"
@@ -248,10 +248,10 @@ export function VibeEqOscilloscope() {
         </div>
       </div>
 
-      {/* 5-band sliders */}
+      {/* 5-band sliders with human sound labels */}
       <div className="grid grid-cols-5 gap-2.5 px-4 sm:px-5 py-3.5">
-        {BANDS.map((freq, idx) => (
-          <div key={freq} className="flex flex-col items-center gap-1.5">
+        {t.audio.eq.bandLabels.map((bandName, idx) => (
+          <div key={BAND_KEYS[idx]} className="flex flex-col items-center gap-1.5">
             <span className="font-mono-tabular text-[11px] font-medium text-[var(--text-primary)]">
               {formatDb(gains[idx]).replace(' dB', '')}
             </span>
@@ -262,10 +262,10 @@ export function VibeEqOscilloscope() {
               step={0.2}
               value={gains[idx]}
               onChange={(e) => handleBandChange(idx, Number(e.target.value))}
-              aria-label={`${freq} gain`}
+              aria-label={bandName}
               className="studio-slider h-5 w-full"
             />
-            <span className="font-mono-tabular text-[10px] text-[var(--text-muted)]">{freq}</span>
+            <span className="text-center text-[11px] text-[var(--text-muted)]">{bandName}</span>
           </div>
         ))}
       </div>
@@ -341,7 +341,10 @@ export function VibeEqOscilloscope() {
             }}
           >
             <span>{t.audio.eq.crossfadeLabel}</span>
-            <span style={{ color: 'var(--accent)' }}>{crossfadeSec}s</span>
+            <span style={{ color: 'var(--accent)' }}>
+              {crossfadeSec}
+              {t.audio.eq.crossfadeUnit}
+            </span>
           </button>
         </div>
       </div>

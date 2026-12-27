@@ -125,7 +125,7 @@ export function HeroPlayerDeck() {
               }}
             >
               <Disc3 size={12} strokeWidth={1.5} aria-hidden="true" />
-              <span>{track.codec}</span>
+              <span>{track.qualityLabel}</span>
             </div>
           </div>
         </div>
@@ -165,7 +165,7 @@ export function HeroPlayerDeck() {
         <div className="mt-2.5 flex items-center justify-between">
           <div className="flex items-center gap-1.5 text-[var(--text-muted)]">
             <SlidersHorizontal size={15} strokeWidth={1.5} aria-hidden="true" />
-            <span className="font-mono-tabular text-[11px]">VibeEQ · Studio</span>
+            <span className="font-mono-tabular text-[11px]">{t.hero.player.eqTag}</span>
           </div>
 
           <div className="flex items-center gap-2">
@@ -205,7 +205,7 @@ export function HeroPlayerDeck() {
 
           <div className="flex items-center gap-1.5 text-[var(--text-muted)]">
             <Volume2 size={15} strokeWidth={1.5} aria-hidden="true" />
-            <span className="font-mono-tabular text-[11px]">-1.2 dB</span>
+            <span className="font-mono-tabular text-[11px]">{t.hero.player.volumeTag}</span>
           </div>
         </div>
 

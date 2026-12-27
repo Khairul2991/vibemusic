@@ -5,24 +5,24 @@
 <h1 align="center">VibeMusic</h1>
 
 <p align="center">
-  <strong>YouTube Music and local audio, built like a calm studio console.</strong><br />
-  Ad-free streaming, offline local playback, parametric VibeEQ Pro, word-synced lyrics, and zero API keys required.
+  <strong>Listen to YouTube Music and your own songs, without ads.</strong><br />
+  Background play, offline phone music, built-in equalizer, live lyrics, and no login required.
 </p>
 
 <p align="center">
   <a href="https://khairul2991.github.io/vibemusic/">Official Website</a> ·
-  <a href="https://github.com/Khairul2991/vibemusic/releases/latest">Download Latest APK</a> ·
+  <a href="https://github.com/Khairul2991/vibemusic/releases/latest">Download Android APK</a> ·
   <a href="#bahasa-indonesia">Bahasa Indonesia</a> ·
   <a href="#contact--support">Contact</a>
 </p>
 
 ---
 
-## Overview
+## What Is VibeMusic
 
-**VibeMusic** is a fast, ad-free mobile music player that brings YouTube Music streaming and your own local audio files together in one calm, focused interface.
+**VibeMusic** is an ad-free mobile music player that lets you stream from YouTube Music and play music files already saved on your phone in one clean, easy-to-use app.
 
-You can open VibeMusic and start listening **immediately in Guest Mode** — no account sign-in and no API keys required. Search songs, play in the background, tune your headphones with **VibeEQ Pro**, read synced lyrics with offline romanization, save tracks for offline listening, and organize playlists on your device. If you want your YouTube Music library synced across devices, you can sign in anytime.
+You can open VibeMusic and start listening **immediately without signing in**. Search songs, keep playing with the screen off, adjust bass and vocals with the built-in equalizer, follow live lyrics, download songs for offline listening, and build playlists on your phone. If you want your YouTube Music playlists synced across devices, you can sign in anytime.
 
 ---
 
@@ -30,85 +30,85 @@ You can open VibeMusic and start listening **immediately in Guest Mode** — no 
 
 ### Android (Available Now)
 
-- **Requirements:** Android 7.0 (API 24) or newer
-- **Account / API Keys:** Not required for core features
+- **Works on:** Android 7.0 or newer
+- **Account needed:** No (optional if you want YouTube Music sync)
 
 1. Open the [**Latest Releases**](https://github.com/Khairul2991/vibemusic/releases/latest) page.
-2. Download the latest `.apk` file from the **Assets** section.
-3. Open the downloaded `.apk` file on your phone to install (allow **Install unknown apps** if Android prompts you).
-4. Launch **VibeMusic** and start listening right away.
+2. Download the `.apk` file (the standard Android app installer file) under **Assets**.
+3. Tap the downloaded `.apk` file on your phone to install (allow **Install unknown apps** if Android asks).
+4. Open **VibeMusic** and start listening right away.
 
-### iOS (Coming Soon)
+### iPhone & iPad / iOS (Coming Soon)
 
-- **Requirements:** iOS 15.0 or newer
-- Native `AVAudioSession`, lockscreen controls, WidgetKit widgets, and Keychain support are built into the app. Public iOS distribution will follow Android releases.
+- **Works on:** iOS 15 or newer
+- The iPhone version is currently in preparation with lockscreen controls and home screen widgets, and will follow Android releases.
 
 ---
 
-## Key Features
+## Main Features
 
-### Playback & Studio Audio
-- **Background playback** with lockscreen controls, notification controls, headset/Bluetooth buttons, Android Auto, and Bluetooth auto-resume.
-- **True Gapless Playback & Equal-Power Crossfade** (configurable from 1 to 15 seconds).
-- **VibeEQ Pro & AutoEQ**: parametric equalizer with built-in studio presets, real-time spectrum view, AutoEQ headphone search, and custom ParametricEQ `.txt` import.
-- **Advanced audio controls**: loudness normalization (`Quiet`, `Balanced`, `Loud`, `Aggressive`), *Skip Silence*, independent *Tempo* (`0.5x–2.0x`) & *Pitch*, *Play alongside other apps*, *Pause on mute*, and *Sleep Timer*.
+### Everyday Listening & Sound Controls
+- **Play with the screen off:** Includes lockscreen controls, notification buttons, headset and Bluetooth controls, Android Auto for cars, and automatic resume when Bluetooth connects.
+- **Smooth song transitions (Gapless & Crossfade):** Play songs in an album back-to-back with no silent gap (*gapless*), or smoothly blend the end of one song into the next for 1 to 15 seconds (*crossfade*).
+- **Built-in Equalizer (VibeEQ) & AutoEQ:** Boost bass, make voices clearer, pick ready-made headphone sound profiles (*AutoEQ*), or load your own `.txt` sound profile.
+- **Helpful playback options:** Keep volume steady between quiet and loud songs, skip silent gaps, change song speed or voice pitch, play alongside other apps, and set a sleep timer.
 
-### Synced Lyrics, Translation & Song Recognition
-- **10+ synced lyrics sources** (including LRCLIB, BetterLyrics, and YouTube Native) with word/line timing and manual offset adjustment.
-- **Offline multi-script romanization** for Japanese, Korean, Mandarin, Cyrillic, Arabic, Thai, and Devanagari — with an option to display romanization on the primary line.
-- **Inline lyrics translation** via free keyless providers or your own AI/translation provider key.
-- **Share Lyrics Card**: export selected lyric lines as clean square or story images.
-- **Song Recognition (Shazam)**: identify songs playing around you via microphone or Android 10+ internal audio, also accessible from Android Quick Settings.
+### Live Lyrics, Foreign Songs & Song Finder
+- **Live synced lyrics:** Lyrics highlight automatically as each song plays from 10+ online sources, with options to shift timing or edit lyrics yourself.
+- **Romanization (read foreign lyrics offline):** Shows how to pronounce Japanese, Korean, Mandarin, Arabic, Thai, Hindi, and Russian lyrics using everyday A–Z letters, even without internet.
+- **Built-in lyric translation:** Read translations right underneath each line for free, or connect your own AI account if you want.
+- **Share lyric cards:** Save your favorite lyric lines as a clean image to share with friends.
+- **Song finder (Shazam):** Identify songs playing around you through your microphone or Android 10+ phone audio.
 
-### Offline Library, Local Audio & Optional Sync
-- **Local audio player**: scan or pick `FLAC`, `MP3`, `M4A`, `AAC`, `OGG`, `Opus`, and `WAV` files with ID3/MP4 tag support. Removing a song from VibeMusic's local index **never deletes** your original file.
-- **Offline caching & downloads**: save songs for offline listening and export tagged audio files.
-- **Optional YouTube Music two-way sync (diff-only)**: sign in via Google or session cookie to incrementally sync **Liked Songs**, **Playlists**, **Albums**, **Artists**, **Podcasts**, and **History** without disturbing your local files.
-- **Content filters**: built-in SponsorBlock for podcasts, AI-music filter, and options to hide explicit tracks, Shorts, or non-musical videos.
+### Offline Songs, Phone Files & Optional Sync
+- **Play music already on your phone:** Reads `MP3`, `FLAC`, `M4A`, `AAC`, `OGG`, `Opus`, and `WAV` files. Removing a song from VibeMusic **never deletes** the original file from your phone.
+- **Offline downloads:** Save songs to listen without internet.
+- **Optional YouTube Music two-way sync:** Sign in with Google anytime to keep your Liked Songs, Playlists, Albums, Artists, and Podcasts in sync without touching songs saved on your phone.
+- **Content filters:** Built-in **SponsorBlock** (automatically skips spoken sponsor ads in podcasts), option to hide AI-generated songs, and filters for explicit songs or YouTube Shorts.
 
 ### Themes, Languages, Privacy & Backups
-- **Themes**: *Calm Blue Dark*, *Pure Black OLED*, and *Calm Mist Light* (plus optional subtle artwork-adaptive player styling).
-- **Languages**: **English** and **Bahasa Indonesia** (instant switch without restart).
-- **Privacy first**: zero bundled telemetry by default, encrypted credential storage (**Android Keystore / iOS Keychain**), history pause toggles, and screenshot blocking.
-- **Portable backups**: export and restore your full library, playlists, history, and settings as a `.vibemusic.zip` archive manually or via **scheduled 24-hour auto-backup**.
+- **Themes:** Dark Blue, Pure Black, and Light mode.
+- **Languages:** **English** and **Bahasa Indonesia** (switch instantly without restarting).
+- **Private by default:** No hidden tracking, sign-in details stay protected by your phone's built-in security lock, plus options to pause history or block screenshots.
+- **Automatic backups:** Save your playlists, history, and settings into one `.vibemusic.zip` backup file manually or automatically every 24 hours so switching phones is easy.
 
 ---
 
 ## Quick Start Guide
 
-1. **Listen without signing in:** Open VibeMusic and use **Home**, **Explore**, or **Search** immediately in Guest Mode.
-2. **Play local audio files:** Go to **Library** → switch filter to **Local files** → tap **Add files** or **Scan folder**.
-3. **Optional YouTube Music sync:** Tap the profile icon on **Home** → **Sign in** → then pull to refresh in **Library** to sync your playlists and liked songs.
-4. **Switch theme or language:** Tap the profile icon → **Settings** → **Appearance** to switch between Dark, OLED, Light themes or English / Bahasa Indonesia.
-5. **Back up your library:** Go to **Settings** → **Backup & importers** → enable **Scheduled auto-backup** or tap **Export `.vibemusic.zip` backup**.
+1. **Listen without signing in:** Open VibeMusic and use **Home**, **Explore**, or **Search** right away.
+2. **Add songs saved on your phone:** Go to **Library** → pick **Local files** → tap **Add files** or **Scan folder**.
+3. **Sync YouTube Music (optional):** Tap the profile icon on **Home** → **Sign in** → pull down in **Library** to sync your playlists.
+4. **Change theme or language:** Tap the profile icon → **Settings** → **Appearance** to switch Dark/Light mode or English / Bahasa Indonesia.
+5. **Back up your playlists:** Go to **Settings** → **Backup & importers** → turn on **Scheduled auto-backup** or tap **Export `.vibemusic.zip` backup**.
 
 ---
 
 ## Bahasa Indonesia
 
-**VibeMusic** adalah pemutar musik mobile bebas iklan yang menggabungkan streaming YouTube Music dan file audio lokal (`FLAC`, `MP3`, `M4A`, `OPUS`, `WAV`) dalam satu antarmuka yang tenang dan presisi.
+**VibeMusic** adalah pemutar musik bebas iklan untuk mendengarkan YouTube Music dan file lagu yang sudah ada di memori HP Anda (`MP3`, `FLAC`, `M4A`, `WAV`, dll.) dalam satu aplikasi yang bersih dan mudah digunakan.
 
-- **Langsung pakai tanpa login & tanpa API key:** Cari lagu, putar di latar belakang, gunakan equalizer parametrik **VibeEQ Pro**, baca lirik tersinkronisasi beserta romanisasi offline, dan kenali lagu lewat Shazam.
-- **Unduh APK Android:** Buka halaman [**Releases terbaru**](https://github.com/Khairul2991/vibemusic/releases/latest), unduh file `.apk` pada bagian **Assets**, lalu pasang di perangkat Android Anda (Android 7.0+).
-- **Sinkronisasi opsional & privasi terjaga:** Masuk ke akun YouTube Music kapan saja untuk sinkronisasi dua arah tanpa mengganggu file lokal, serta amankan pustaka dengan cadangan otomatis `.vibemusic.zip` setiap 24 jam.
+- **Langsung pakai tanpa login:** Cari lagu, putar meski layar mati, atur bass dan vokal dengan **Equalizer (VibeEQ)**, ikuti lirik berjalan lengkap dengan **romanisasi** (cara baca lirik asing dalam huruf Latin tanpa internet), dan cari judul lagu di sekitar lewat **Shazam**.
+- **Cara unduh untuk Android:** Buka halaman [**Releases terbaru**](https://github.com/Khairul2991/vibemusic/releases/latest), unduh file `.apk` (file pemasang aplikasi Android) di bagian **Assets**, lalu ketuk file tersebut untuk memasangnya (Android 7.0 ke atas).
+- **Sinkronisasi opsional & privasi terjaga:** Masuk ke akun YouTube Music kapan saja untuk menyamakan playlist tanpa mengganggu lagu di memori HP, serta simpan cadangan otomatis `.vibemusic.zip` setiap 24 jam agar aman saat ganti HP.
 - **Website resmi:** [khairul2991.github.io/vibemusic](https://khairul2991.github.io/vibemusic/)
 
 ---
 
 ## Contact & Support
 
-Have questions about releases, found a bug, or want to share feedback?
+Have a question, found an issue, or want to share feedback?
 
 - **Email:** [auni4040@gmail.com](mailto:auni4040@gmail.com?subject=VibeMusic%20Feedback)
 - **Website:** [https://khairul2991.github.io/vibemusic/](https://khairul2991.github.io/vibemusic/)
-- **Releases:** [https://github.com/Khairul2991/vibemusic/releases](https://github.com/Khairul2991/vibemusic/releases)
+- **Downloads:** [https://github.com/Khairul2991/vibemusic/releases](https://github.com/Khairul2991/vibemusic/releases)
 
 ---
 
 <details>
-<summary>About this repository (website &amp; release hub)</summary>
+<summary>About this repository (website &amp; downloads)</summary>
 
-This public repository hosts the official VibeMusic website (deployed via GitHub Pages) and public release downloads. The mobile application source code is maintained in a private repository.
+This public repository hosts the official VibeMusic website and public app downloads.
 
 To run the website locally:
 

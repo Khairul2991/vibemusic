@@ -64,11 +64,13 @@ export interface Dictionary {
       nextLabel: string;
       scrubLabel: string;
       sampleTag: string;
+      eqTag: string;
+      volumeTag: string;
       tracks: {
         title: string;
         artist: string;
         album: string;
-        codec: string;
+        qualityLabel: string;
         durationSec: number;
         cover: string;
         coverAlt: string;
@@ -82,12 +84,14 @@ export interface Dictionary {
     eq: {
       title: string;
       subtitle: string;
-      preampLabel: string;
+      balanceLabel: string;
       resetLabel: string;
       loudnessLabel: string;
       loudnessProfiles: { id: 'quiet' | 'balanced' | 'loud' | 'aggressive'; label: string }[];
       crossfadeLabel: string;
+      crossfadeUnit: string;
       gaplessLabel: string;
+      bandLabels: [string, string, string, string, string];
       presets: EqPresetCopy[];
     };
   };
@@ -96,7 +100,8 @@ export interface Dictionary {
     subtitle: string;
     highlights: { title: string; detail: string }[];
     scriptsLabel: string;
-    providersLabel: string;
+    capabilitiesLabel: string;
+    capabilities: string[];
     stage: {
       sourceLabel: string;
       romanizeToggle: string;
@@ -126,6 +131,7 @@ export interface Dictionary {
     subtitle: string;
     phonePreview: {
       homeTitle: string;
+      badgeText: string;
       speedDial: string;
       quickPicks: string;
       tabs: [string, string, string, string];
@@ -134,6 +140,7 @@ export interface Dictionary {
       title: string;
       status: string;
       requirement: string;
+      releaseMeta: string;
       summary: string;
       cta: string;
       highlights: string[];

@@ -11,15 +11,6 @@ const SUPPORTED_SCRIPTS = [
   'Кириллица',
 ] as const;
 
-const LYRIC_PROVIDERS = [
-  'LRCLIB',
-  'BetterLyrics',
-  'YouTube Native',
-  'Unison',
-  'Paxsenix',
-  'RichSync',
-] as const;
-
 export function LyricsDiscoverySection() {
   const { t } = useLanguage();
 
@@ -96,19 +87,19 @@ export function LyricsDiscoverySection() {
 
               <div>
                 <p className="text-[11px] font-medium text-[var(--text-muted)]">
-                  {t.lyrics.providersLabel}
+                  {t.lyrics.capabilitiesLabel}
                 </p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
-                  {LYRIC_PROVIDERS.map((provider) => (
+                  {t.lyrics.capabilities.map((cap) => (
                     <span
-                      key={provider}
-                      className="font-mono-tabular rounded-[6px] border px-2 py-0.5 text-[11px] text-[var(--text-secondary)]"
+                      key={cap}
+                      className="rounded-[6px] border px-2 py-0.5 text-[11px] text-[var(--text-secondary)]"
                       style={{
                         backgroundColor: 'var(--surface-card)',
                         borderColor: 'var(--border-hairline)',
                       }}
                     >
-                      {provider}
+                      {cap}
                     </span>
                   ))}
                 </div>

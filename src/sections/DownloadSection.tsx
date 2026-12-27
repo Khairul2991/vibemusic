@@ -54,7 +54,7 @@ export function DownloadSection() {
                 </div>
 
                 <p className="font-mono-tabular mt-1.5 text-[12px] text-[var(--text-muted)]">
-                  {android.requirement} · GitHub Releases {SITE_CONFIG.versionLabel}
+                  {android.requirement} · {android.releaseMeta}
                 </p>
 
                 <p className="mt-3 text-[14px] leading-relaxed text-[var(--text-secondary)]">
@@ -107,7 +107,7 @@ export function DownloadSection() {
                     </span>
                   </div>
                   <span className="font-mono-tabular text-[9px] text-[var(--text-muted)]">
-                    OPUS 160K
+                    {phonePreview.badgeText}
                   </span>
                 </div>
 
