@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0D141F" />
+    <title>VibeMusic — Calm studio player for YouTube Music &amp; local audio</title>
+    <meta
+      name="description"
+      content="Ad-free YouTube Music and local audio mobile player with gapless playback, VibeEQ Pro parametric equalizer, synced lyrics with offline romanization, and zero API keys required."
+    />
+    <meta property="og:title" content="VibeMusic — Calm studio player for YouTube Music & local audio" />
+    <meta
+      property="og:description"
+      content="Precision YouTube Music and local audio mobile player with VibeEQ Pro, multi-source synced lyrics, offline-first library, and optional two-way sync."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="./assets/vibemusic-logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem('vibemusic-theme');
+          var theme = savedTheme === 'light' ? 'light' : 'dark';
+          document.documentElement.dataset.theme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute('content', theme === 'light' ? '#F2F6FB' : '#0D141F');
+          }
+          var savedLang = localStorage.getItem('vibemusic-lang');
+          document.documentElement.lang = savedLang === 'id' ? 'id' : 'en';
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

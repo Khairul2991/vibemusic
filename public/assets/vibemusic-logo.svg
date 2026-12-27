@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="VibeMusic Logo">
+  <title>VibeMusic — Studio V-Groove Mark</title>
+  <rect width="1024" height="1024" fill="#0D141F" />
+  <g transform="translate(102.4, 102.4) scale(8.192)">
+    <!-- Open precision platter / analog dial ring (292 deg sweep, 68 deg top gap) -->
+    <path
+      d="M 70.13 20.15 A 36 36 0 1 1 29.87 20.15"
+      fill="none"
+      stroke="#ECF3FC"
+      stroke-width="6.4"
+      stroke-linecap="round"
+    />
+    <!-- Acoustic V monogram -->
+    <path
+      d="M 34.5 36.5 L 50 66.5 L 65.5 36.5"
+      fill="none"
+      stroke="#ECF3FC"
+      stroke-width="7.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <!-- Signature soft sky-blue telemetry dot -->
+    <circle cx="50" cy="14" r="5.4" fill="#68A9E8" />
+  </g>
+</svg>

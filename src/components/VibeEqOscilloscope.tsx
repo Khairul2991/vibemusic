@@ -1,0 +1,257 @@
+import { useMemo, useState } from 'react';
+import { RotateCcw } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
+import type { EqPresetCopy } from '../i18n/types';
+
+const BANDS = ['60 Hz', '230 Hz', '910 Hz', '3.6 kHz', '14 kHz'] as const;
+
+const PRESET_CURVES: Record<EqPresetCopy['id'], number[]> = {
+  studio: [2.2, 0.6, -0.4, 1.8, 2.6],
+  warmBass: [5.4, 3.1, -0.8, 0.4, 1.0],
+  vocal: [-1.4, 0.8, 3.6, 2.8, 0.6],
+  flat: [0, 0, 0, 0, 0],
+};
+
+function formatDb(val: number): string {
+  const rounded = Math.round(val * 10) / 10;
+  if (rounded === 0) return '0.0 dB';
+  return `${rounded > 0 ? '+' : ''}${rounded.toFixed(1)} dB`;
+}
+
+export function VibeEqOscilloscope() {
+  const { t } = useLanguage();
+  const [activePreset, setActivePreset] = useState<EqPresetCopy['id'] | 'custom'>('studio');
+  const [gains, setGains] = useState<number[]>(PRESET_CURVES.studio);
+
+  const selectPreset = (presetId: EqPresetCopy['id']) => {
+    setActivePreset(presetId);
+    setGains([...PRESET_CURVES[presetId]]);
+  };
+
+  const handleBandChange = (index: number, value: number) => {
+    setActivePreset('custom');
+    setGains((prev) => prev.map((g, i) => (i === index ? value : g)));
+  };
+
+  const preampDb = useMemo(() => {
+    const peak = Math.max(...gains, 0);
+    return peak > 0 ? -Math.round(peak * 0.65 * 10) / 10 : 0;
+  }, [gains]);
+
+  // Compute SVG geometry (480 x 148 coordinate space)
+  const { curvePath, areaPath, points, spectrumBars } = useMemo(() => {
+    const width = 480;
+    const height = 148;
+    const padX = 28;
+    const padY = 18;
+    const usableW = width - padX * 2;
+    const usableH = height - padY * 2;
+    const midY = padY + usableH / 2;
+
+    const pts = gains.map((db, idx) => {
+      const x = padX + (idx / (gains.length - 1)) * usableW;
+      const y = midY - (db / 8) * (usableH / 2);
+      return { x, y, db };
+    });
+
+    // Smooth Catmull-Rom / cubic curve through the 5 band control points
+    let d = `M ${pts[0].x} ${pts[0].y}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i];
+      const p1 = pts[i + 1];
+      const cx = (p0.x + p1.x) / 2;
+      d += ` C ${cx} ${p0.y}, ${cx} ${p1.y}, ${p1.x} ${p1.y}`;
+    }
+
+    const area = `${d} L ${pts[pts.length - 1].x} ${height - padY} L ${pts[0].x} ${height - padY} Z`;
+
+    // 18 quiet neutral spectrum bars modulated by the active EQ curve
+    const bars = Array.from({ length: 18 }, (_, i) => {
+      const ratio = i / 17;
+      const scaled = ratio * (gains.length - 1);
+      const lowIdx = Math.floor(scaled);
+      const highIdx = Math.min(gains.length - 1, lowIdx + 1);
+      const frac = scaled - lowIdx;
+      const interpGain = gains[lowIdx] * (1 - frac) + gains[highIdx] * frac;
+      const baseHeight = 24 + Math.sin(i * 0.72 + 0.6) * 14 + Math.cos(i * 0.4) * 8;
+      const barH = Math.max(10, Math.min(usableH - 8, baseHeight + interpGain * 5.2));
+      return {
+        x: padX + ratio * (usableW - 10),
+        h: barH,
+        y: height - padY - barH,
+      };
+    });
+
+    return { curvePath: d, areaPath: area, points: pts, spectrumBars: bars };
+  }, [gains]);
+
+  const activePresetCopy = t.audio.eq.presets.find((p) => p.id === activePreset);
+
+  return (
+    <div
+      className="w-full overflow-hidden rounded-[16px] border"
+      style={{
+        backgroundColor: 'var(--surface-card)',
+        borderColor: 'var(--border-hairline)',
+        boxShadow: 'var(--shadow-console)',
+      }}
+    >
+      {/* Header strip */}
+      <div
+        className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-3"
+        style={{
+          backgroundColor: 'var(--surface-deep)',
+          borderColor: 'var(--border-hairline)',
+        }}
+      >
+        <div>
+          <p className="text-[14px] font-medium text-[var(--text-primary)]">{t.audio.eq.title}</p>
+          <p className="text-[12px] text-[var(--text-muted)]">
+            {activePresetCopy ? activePresetCopy.summary : t.audio.eq.subtitle}
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <span
+            className="font-mono-tabular rounded-[6px] border px-2 py-1 text-[11px]"
+            style={{
+              backgroundColor: 'var(--surface-raised)',
+              borderColor: 'var(--border-hairline)',
+              color: 'var(--text-secondary)',
+            }}
+          >
+            {t.audio.eq.preampLabel} {formatDb(preampDb)}
+          </span>
+          <button
+            type="button"
+            onClick={() => selectPreset('flat')}
+            aria-label={t.audio.eq.resetLabel}
+            className="flex h-7 items-center gap-1 rounded-[6px] border px-2 text-[12px] transition-colors hover:bg-[var(--surface-raised)] cursor-pointer"
+            style={{
+              borderColor: 'var(--border-hairline)',
+              color: 'var(--text-secondary)',
+            }}
+          >
+            <RotateCcw size={13} strokeWidth={1.5} aria-hidden="true" />
+            <span>{t.audio.eq.resetLabel}</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Preset switcher */}
+      <div className="flex flex-wrap items-center gap-1.5 px-4 pt-3">
+        {t.audio.eq.presets.map((preset) => {
+          const isSelected = activePreset === preset.id;
+          return (
+            <button
+              key={preset.id}
+              type="button"
+              onClick={() => selectPreset(preset.id)}
+              aria-pressed={isSelected}
+              className="h-8 rounded-[8px] border px-3 text-[12px] font-medium transition-colors cursor-pointer"
+              style={{
+                backgroundColor: isSelected ? 'var(--accent-muted)' : 'var(--surface-raised)',
+                borderColor: isSelected ? 'var(--accent)' : 'var(--border-hairline)',
+                color: isSelected ? 'var(--text-primary)' : 'var(--text-secondary)',
+              }}
+            >
+              {preset.label}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Oscilloscope canvas */}
+      <div className="px-4 pt-3">
+        <div
+          className="overflow-hidden rounded-[10px] border"
+          style={{
+            backgroundColor: 'var(--surface-deep)',
+            borderColor: 'var(--border-hairline)',
+          }}
+        >
+          <svg
+            viewBox="0 0 480 148"
+            className="block h-[126px] sm:h-[144px] w-full"
+            role="img"
+            aria-label={`${t.audio.eq.title} parametric curve`}
+          >
+            {/* Horizontal dB gridlines (+6, 0, -6) */}
+            {[28, 74, 120].map((y, idx) => (
+              <line
+                key={y}
+                x1="20"
+                y1={y}
+                x2="460"
+                y2={y}
+                stroke="var(--border-hairline)"
+                strokeWidth="1"
+                strokeDasharray={idx === 1 ? undefined : '3 4'}
+              />
+            ))}
+
+            {/* 18-band spectrum meter bars */}
+            {spectrumBars.map((bar, idx) => (
+              <rect
+                key={idx}
+                x={bar.x}
+                y={bar.y}
+                width="10"
+                height={bar.h}
+                rx="2"
+                fill="var(--surface-raised)"
+              />
+            ))}
+
+            {/* Quiet translucent fill under EQ curve */}
+            <path d={areaPath} fill="var(--accent-muted)" />
+
+            {/* Crisp 2px sky-blue parametric curve */}
+            <path
+              d={curvePath}
+              fill="none"
+              stroke="var(--accent)"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+            />
+
+            {/* Draggable handle dots */}
+            {points.map((pt, idx) => (
+              <circle
+                key={BANDS[idx]}
+                cx={pt.x}
+                cy={pt.y}
+                r="4.5"
+                fill="var(--surface-card)"
+                stroke="var(--accent)"
+                strokeWidth="2"
+              />
+            ))}
+          </svg>
+        </div>
+      </div>
+
+      {/* 5-band interactive sliders */}
+      <div className="grid grid-cols-5 gap-2 px-4 py-3.5">
+        {BANDS.map((freq, idx) => (
+          <div key={freq} className="flex flex-col items-center gap-1.5">
+            <span className="font-mono-tabular text-[11px] font-medium text-[var(--text-primary)]">
+              {formatDb(gains[idx]).replace(' dB', '')}
+            </span>
+            <input
+              type="range"
+              min={-6}
+              max={6}
+              step={0.2}
+              value={gains[idx]}
+              onChange={(e) => handleBandChange(idx, Number(e.target.value))}
+              aria-label={`${freq} gain`}
+              className="studio-slider h-5 w-full"
+            />
+            <span className="font-mono-tabular text-[10px] text-[var(--text-muted)]">{freq}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}

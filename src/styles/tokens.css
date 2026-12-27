@@ -1,0 +1,77 @@
+/* VibeMusic — Calm Mist & Soft Sky Blue Design Tokens
+ * Mapped 1:1 from lib/ui/core/theme/vibe_colors.dart
+ */
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --surface-deep: #080d14;
+  --surface-base: #0d141f;
+  --surface-card: #131d2b;
+  --surface-raised: #1b283a;
+  --surface-elevated: #24344a;
+
+  --border-hairline: rgba(224, 238, 255, 0.1);
+  --border-strong: rgba(224, 238, 255, 0.2);
+
+  --text-primary: #ecf3fc;
+  --text-secondary: #9fb3cc;
+  --text-muted: #7b91ae;
+
+  --accent: #68a9e8;
+  --accent-muted: rgba(104, 169, 232, 0.14);
+  --on-accent: #08111c;
+
+  --primary-btn-bg: #d9eafc;
+  --primary-btn-fg: #0a1320;
+  --primary-btn-hover: #ecf4fe;
+
+  --positive: #4cc38a;
+  --positive-muted: rgba(76, 195, 138, 0.14);
+  --negative: #e56b6f;
+  --negative-muted: rgba(229, 107, 111, 0.14);
+  --warning: #e5b352;
+
+  --shadow-console: 0 20px 48px rgba(4, 8, 14, 0.45);
+  --shadow-soft: 0 8px 24px rgba(4, 8, 14, 0.28);
+
+  --nav-height: 56px;
+  --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-sans: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --surface-deep: #e3ecf6;
+  --surface-base: #f2f6fb;
+  --surface-card: #fafbfd;
+  --surface-raised: #e7f0fa;
+  --surface-elevated: #dce7f5;
+
+  --border-hairline: rgba(23, 43, 69, 0.1);
+  --border-strong: rgba(23, 43, 69, 0.19);
+
+  --text-primary: #132235;
+  --text-secondary: #475d77;
+  --text-muted: #576d88;
+
+  --accent: #2b6fb8;
+  --accent-muted: rgba(43, 111, 184, 0.12);
+  --on-accent: #fafbfd;
+
+  --primary-btn-bg: #1e3a5f;
+  --primary-btn-fg: #fafbfd;
+  --primary-btn-hover: #162e4d;
+
+  --positive: #168a52;
+  --positive-muted: rgba(22, 138, 82, 0.12);
+  --negative: #c43e44;
+  --negative-muted: rgba(196, 62, 68, 0.12);
+  --warning: #b7791f;
+
+  --shadow-console: 0 18px 40px rgba(19, 34, 53, 0.08);
+  --shadow-soft: 0 6px 18px rgba(19, 34, 53, 0.06);
+}
