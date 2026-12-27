@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Check, Copy, Mail } from 'lucide-react';
 import { buildMailtoHref, SITE_CONFIG } from '../config/site';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -9,9 +9,13 @@ interface FieldErrors {
   email?: string;
 }
 
+interface ContactFormProps {
+  presetSubject?: string;
+}
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export function ContactForm() {
+export function ContactForm({ presetSubject }: ContactFormProps) {
   const { t } = useLanguage();
   const f = t.contact.form;
 
@@ -22,6 +26,13 @@ export function ContactForm() {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [openedNotice, setOpenedNotice] = useState(false);
   const [copiedMessage, setCopiedMessage] = useState(false);
+
+  useEffect(() => {
+    if (presetSubject) {
+      setSubject(presetSubject);
+      setErrors((prev) => ({ ...prev, subject: undefined }));
+    }
+  }, [presetSubject]);
 
   const validate = (): FieldErrors => {
     const next: FieldErrors = {};
@@ -88,21 +99,23 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="w-full rounded-[16px] border p-4 sm:p-5"
+      className="w-full rounded-[16px] border p-4 sm:p-6"
       style={{
         backgroundColor: 'var(--surface-card)',
-        borderColor: 'var(--border-hairline)',
+        borderColor: 'var(--border-strong)',
         boxShadow: 'var(--shadow-console)',
       }}
     >
       {/* Optional Name & Reply-to Email row */}
-      <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5">
         <div>
           <div className="mb-1 flex items-center justify-between">
             <label htmlFor="contact-name" className="text-[13px] font-medium text-[var(--text-primary)]">
               {f.nameLabel}
             </label>
-            <span className="text-[11px] text-[var(--text-muted)]">{f.optionalTag}</span>
+            <span className="hidden sm:inline text-[11px] text-[var(--text-muted)]">
+              {f.optionalTag}
+            </span>
           </div>
           <input
             id="contact-name"
@@ -125,7 +138,9 @@ export function ContactForm() {
             <label htmlFor="contact-email" className="text-[13px] font-medium text-[var(--text-primary)]">
               {f.emailLabel}
             </label>
-            <span className="text-[11px] text-[var(--text-muted)]">{f.optionalTag}</span>
+            <span className="hidden sm:inline text-[11px] text-[var(--text-muted)]">
+              {f.optionalTag}
+            </span>
           </div>
           <input
             id="contact-email"
@@ -163,7 +178,7 @@ export function ContactForm() {
       </div>
 
       {/* Required Subject */}
-      <div className="mt-3">
+      <div className="mt-3.5">
         <div className="mb-1 flex items-center justify-between">
           <label htmlFor="contact-subject" className="text-[13px] font-medium text-[var(--text-primary)]">
             {f.subjectLabel}
@@ -202,7 +217,7 @@ export function ContactForm() {
       </div>
 
       {/* Required Message */}
-      <div className="mt-3">
+      <div className="mt-3.5">
         <div className="mb-1 flex items-center justify-between">
           <label htmlFor="contact-message" className="text-[13px] font-medium text-[var(--text-primary)]">
             {f.messageLabel}
@@ -215,7 +230,7 @@ export function ContactForm() {
           id="contact-message"
           name="message"
           required
-          rows={3}
+          rows={4}
           value={message}
           onChange={(e) => {
             const val = e.target.value;
@@ -227,7 +242,7 @@ export function ContactForm() {
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? 'contact-message-error' : undefined}
           placeholder={f.messagePlaceholder}
-          className="w-full resize-none rounded-[8px] border px-3 py-2 text-[14px] leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+          className="w-full resize-none rounded-[8px] border px-3 py-2.5 text-[14px] leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
           style={{
             backgroundColor: 'var(--surface-raised)',
             borderColor: errors.message ? 'var(--negative)' : 'var(--border-hairline)',
@@ -244,7 +259,7 @@ export function ContactForm() {
       <div className="mt-4 flex flex-wrap items-center gap-2.5">
         <button
           type="submit"
-          className="studio-btn-primary inline-flex h-11 items-center gap-2 rounded-[8px] px-4 text-[14px] font-medium cursor-pointer"
+          className="studio-btn-primary inline-flex h-11 items-center gap-2 rounded-[8px] px-5 text-[14px] font-medium cursor-pointer"
         >
           <Mail size={16} strokeWidth={1.5} aria-hidden="true" />
           <span>{f.submitCta}</span>
@@ -253,7 +268,7 @@ export function ContactForm() {
         <button
           type="button"
           onClick={handleCopyComposed}
-          className="studio-btn-secondary inline-flex h-11 items-center gap-2 rounded-[8px] px-3.5 text-[13px] font-medium cursor-pointer"
+          className="studio-btn-secondary inline-flex h-11 items-center gap-2 rounded-[8px] px-4 text-[13px] font-medium cursor-pointer"
         >
           {copiedMessage ? (
             <Check size={15} strokeWidth={1.75} style={{ color: 'var(--positive)' }} aria-hidden="true" />

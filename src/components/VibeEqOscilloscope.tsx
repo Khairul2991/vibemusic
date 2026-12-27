@@ -22,6 +22,9 @@ export function VibeEqOscilloscope() {
   const { t } = useLanguage();
   const [activePreset, setActivePreset] = useState<EqPresetCopy['id'] | 'custom'>('studio');
   const [gains, setGains] = useState<number[]>(PRESET_CURVES.studio);
+  const [loudness, setLoudness] = useState<'quiet' | 'balanced' | 'loud' | 'aggressive'>('balanced');
+  const [gapless, setGapless] = useState(true);
+  const [crossfadeSec, setCrossfadeSec] = useState(4);
 
   const selectPreset = (presetId: EqPresetCopy['id']) => {
     setActivePreset(presetId);
@@ -38,11 +41,10 @@ export function VibeEqOscilloscope() {
     return peak > 0 ? -Math.round(peak * 0.65 * 10) / 10 : 0;
   }, [gains]);
 
-  // Compute SVG geometry (480 x 148 coordinate space)
   const { curvePath, areaPath, points, spectrumBars } = useMemo(() => {
-    const width = 480;
-    const height = 148;
-    const padX = 28;
+    const width = 560;
+    const height = 168;
+    const padX = 32;
     const padY = 18;
     const usableW = width - padX * 2;
     const usableH = height - padY * 2;
@@ -54,7 +56,6 @@ export function VibeEqOscilloscope() {
       return { x, y, db };
     });
 
-    // Smooth Catmull-Rom / cubic curve through the 5 band control points
     let d = `M ${pts[0].x} ${pts[0].y}`;
     for (let i = 0; i < pts.length - 1; i++) {
       const p0 = pts[i];
@@ -65,16 +66,18 @@ export function VibeEqOscilloscope() {
 
     const area = `${d} L ${pts[pts.length - 1].x} ${height - padY} L ${pts[0].x} ${height - padY} Z`;
 
-    // 18 quiet neutral spectrum bars modulated by the active EQ curve
-    const bars = Array.from({ length: 18 }, (_, i) => {
-      const ratio = i / 17;
+    const loudnessBoost =
+      loudness === 'quiet' ? -6 : loudness === 'balanced' ? 0 : loudness === 'loud' ? 8 : 14;
+
+    const bars = Array.from({ length: 24 }, (_, i) => {
+      const ratio = i / 23;
       const scaled = ratio * (gains.length - 1);
       const lowIdx = Math.floor(scaled);
       const highIdx = Math.min(gains.length - 1, lowIdx + 1);
       const frac = scaled - lowIdx;
       const interpGain = gains[lowIdx] * (1 - frac) + gains[highIdx] * frac;
-      const baseHeight = 24 + Math.sin(i * 0.72 + 0.6) * 14 + Math.cos(i * 0.4) * 8;
-      const barH = Math.max(10, Math.min(usableH - 8, baseHeight + interpGain * 5.2));
+      const baseHeight = 28 + Math.sin(i * 0.68 + 0.5) * 16 + Math.cos(i * 0.37) * 9 + loudnessBoost;
+      const barH = Math.max(10, Math.min(usableH - 8, baseHeight + interpGain * 5.6));
       return {
         x: padX + ratio * (usableW - 10),
         h: barH,
@@ -83,7 +86,7 @@ export function VibeEqOscilloscope() {
     });
 
     return { curvePath: d, areaPath: area, points: pts, spectrumBars: bars };
-  }, [gains]);
+  }, [gains, loudness]);
 
   const activePresetCopy = t.audio.eq.presets.find((p) => p.id === activePreset);
 
@@ -92,13 +95,13 @@ export function VibeEqOscilloscope() {
       className="w-full overflow-hidden rounded-[16px] border"
       style={{
         backgroundColor: 'var(--surface-card)',
-        borderColor: 'var(--border-hairline)',
+        borderColor: 'var(--border-strong)',
         boxShadow: 'var(--shadow-console)',
       }}
     >
-      {/* Header strip */}
+      {/* Top studio rack header */}
       <div
-        className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-3"
+        className="flex flex-wrap items-center justify-between gap-2 border-b px-4 sm:px-5 py-3"
         style={{
           backgroundColor: 'var(--surface-deep)',
           borderColor: 'var(--border-hairline)',
@@ -138,8 +141,8 @@ export function VibeEqOscilloscope() {
         </div>
       </div>
 
-      {/* Preset switcher */}
-      <div className="flex flex-wrap items-center gap-1.5 px-4 pt-3">
+      {/* Preset row */}
+      <div className="flex flex-wrap items-center gap-1.5 px-4 sm:px-5 pt-3">
         {t.audio.eq.presets.map((preset) => {
           const isSelected = activePreset === preset.id;
           return (
@@ -161,8 +164,8 @@ export function VibeEqOscilloscope() {
         })}
       </div>
 
-      {/* Oscilloscope canvas */}
-      <div className="px-4 pt-3">
+      {/* Wide oscilloscope canvas */}
+      <div className="px-4 sm:px-5 pt-3">
         <div
           className="overflow-hidden rounded-[10px] border"
           style={{
@@ -171,18 +174,18 @@ export function VibeEqOscilloscope() {
           }}
         >
           <svg
-            viewBox="0 0 480 148"
-            className="block h-[126px] sm:h-[144px] w-full"
+            viewBox="0 0 560 168"
+            className="block h-[120px] sm:h-[168px] w-full"
             role="img"
             aria-label={`${t.audio.eq.title} parametric curve`}
           >
             {/* Horizontal dB gridlines (+6, 0, -6) */}
-            {[28, 74, 120].map((y, idx) => (
+            {[28, 84, 140].map((y, idx) => (
               <line
                 key={y}
-                x1="20"
+                x1="24"
                 y1={y}
-                x2="460"
+                x2="536"
                 y2={y}
                 stroke="var(--border-hairline)"
                 strokeWidth="1"
@@ -190,7 +193,21 @@ export function VibeEqOscilloscope() {
               />
             ))}
 
-            {/* 18-band spectrum meter bars */}
+            {/* Vertical frequency guides */}
+            {points.map((pt, idx) => (
+              <line
+                key={`v-${idx}`}
+                x1={pt.x}
+                y1="18"
+                x2={pt.x}
+                y2="150"
+                stroke="var(--border-hairline)"
+                strokeWidth="1"
+                strokeDasharray="2 4"
+              />
+            ))}
+
+            {/* 24-band spectrum meter bars */}
             {spectrumBars.map((bar, idx) => (
               <rect
                 key={idx}
@@ -206,7 +223,7 @@ export function VibeEqOscilloscope() {
             {/* Quiet translucent fill under EQ curve */}
             <path d={areaPath} fill="var(--accent-muted)" />
 
-            {/* Crisp 2px sky-blue parametric curve */}
+            {/* Crisp 2.2px sky-blue parametric curve */}
             <path
               d={curvePath}
               fill="none"
@@ -215,24 +232,24 @@ export function VibeEqOscilloscope() {
               strokeLinecap="round"
             />
 
-            {/* Draggable handle dots */}
+            {/* Parametric band nodes */}
             {points.map((pt, idx) => (
               <circle
                 key={BANDS[idx]}
                 cx={pt.x}
                 cy={pt.y}
-                r="4.5"
+                r="4.8"
                 fill="var(--surface-card)"
                 stroke="var(--accent)"
-                strokeWidth="2"
+                strokeWidth="2.2"
               />
             ))}
           </svg>
         </div>
       </div>
 
-      {/* 5-band interactive sliders */}
-      <div className="grid grid-cols-5 gap-2 px-4 py-3.5">
+      {/* 5-band sliders */}
+      <div className="grid grid-cols-5 gap-2.5 px-4 sm:px-5 py-3.5">
         {BANDS.map((freq, idx) => (
           <div key={freq} className="flex flex-col items-center gap-1.5">
             <span className="font-mono-tabular text-[11px] font-medium text-[var(--text-primary)]">
@@ -251,6 +268,82 @@ export function VibeEqOscilloscope() {
             <span className="font-mono-tabular text-[10px] text-[var(--text-muted)]">{freq}</span>
           </div>
         ))}
+      </div>
+
+      {/* Bottom DSP rack strip: Loudness profile + Gapless & Crossfade */}
+      <div
+        className="hidden sm:flex flex-wrap items-center justify-between gap-3 border-t px-5 py-3"
+        style={{
+          backgroundColor: 'var(--surface-deep)',
+          borderColor: 'var(--border-hairline)',
+        }}
+      >
+        {/* Loudness selector */}
+        <div className="flex items-center gap-2">
+          <span className="text-[11px] text-[var(--text-muted)]">{t.audio.eq.loudnessLabel}</span>
+          <div
+            className="flex items-center rounded-[7px] border p-0.5"
+            style={{
+              backgroundColor: 'var(--surface-card)',
+              borderColor: 'var(--border-hairline)',
+            }}
+          >
+            {t.audio.eq.loudnessProfiles.map((prof) => {
+              const active = loudness === prof.id;
+              return (
+                <button
+                  key={prof.id}
+                  type="button"
+                  onClick={() => setLoudness(prof.id)}
+                  aria-pressed={active}
+                  className="rounded-[5px] px-2 py-1 text-[11px] font-medium transition-colors cursor-pointer"
+                  style={{
+                    backgroundColor: active ? 'var(--surface-raised)' : 'transparent',
+                    color: active ? 'var(--text-primary)' : 'var(--text-muted)',
+                  }}
+                >
+                  {prof.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Gapless & Crossfade readout */}
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setGapless((g) => !g)}
+            aria-pressed={gapless}
+            className="inline-flex h-7 items-center gap-1.5 rounded-[6px] border px-2.5 text-[11px] font-medium transition-colors cursor-pointer"
+            style={{
+              backgroundColor: gapless ? 'var(--accent-muted)' : 'var(--surface-card)',
+              borderColor: gapless ? 'var(--accent)' : 'var(--border-hairline)',
+              color: gapless ? 'var(--text-primary)' : 'var(--text-muted)',
+            }}
+          >
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-full"
+              style={{ backgroundColor: gapless ? 'var(--accent)' : 'var(--text-muted)' }}
+            />
+            <span>{t.audio.eq.gaplessLabel}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setCrossfadeSec((s) => (s >= 12 ? 2 : s + 2))}
+            className="font-mono-tabular inline-flex h-7 items-center gap-1.5 rounded-[6px] border px-2.5 text-[11px] transition-colors hover:bg-[var(--surface-raised)] cursor-pointer"
+            style={{
+              backgroundColor: 'var(--surface-card)',
+              borderColor: 'var(--border-hairline)',
+              color: 'var(--text-secondary)',
+            }}
+          >
+            <span>{t.audio.eq.crossfadeLabel}</span>
+            <span style={{ color: 'var(--accent)' }}>{crossfadeSec}s</span>
+          </button>
+        </div>
       </div>
     </div>
   );

@@ -29,10 +29,18 @@ export const en: Dictionary = {
   hero: {
     headline: 'YouTube Music and local audio, built like a calm studio console',
     subtitle:
-      'Stream without ads, play your own FLAC and MP3 files, shape sound with a parametric equalizer, and read synced lyrics — no API keys or account required.',
+      'Stream without ads, play your own FLAC and MP3 library, shape sound with a parametric equalizer, and read synced lyrics — no API keys or account required.',
     primaryCta: 'Download APK',
-    secondaryCta: 'Explore features',
-    specLine: 'Android 7.0+ · Zero API keys · Offline-first library',
+    secondaryCta: 'Explore studio',
+    sceneAltDark: 'Dark anodized hi-fi audio turntable console under soft sky-blue studio rim light',
+    sceneAltLight: 'Brushed silver hi-fi turntable and pale ceramic acoustic panel in soft morning daylight',
+    bottomSpecs: [
+      { label: 'Streaming', value: 'OPUS 160K · Ad-free' },
+      { label: 'Local audio', value: 'FLAC · MP3 · WAV' },
+      { label: 'Audio DSP', value: 'VibeEQ Pro + AutoEQ' },
+      { label: 'Lyrics', value: '10+ sources · 7 scripts' },
+      { label: 'Access', value: 'Zero API keys · Android 7.0+' },
+    ],
     player: {
       nowPlaying: 'Now playing',
       upNext: 'Docked mini player',
@@ -74,9 +82,9 @@ export const en: Dictionary = {
     },
   },
   audio: {
-    headline: 'Precision audio DSP without leaving the player',
+    headline: 'Precision audio DSP built right into the playback chain',
     subtitle:
-      'VibeEQ Pro runs directly in the playback pipeline alongside gapless transitions, equal-power crossfade, loudness normalization, and independent tempo and pitch control.',
+      'VibeEQ Pro runs directly in the audio pipeline alongside true gapless album transitions, equal-power crossfade, four loudness profiles, and independent tempo and pitch control.',
     features: [
       {
         title: 'True gapless & crossfade',
@@ -84,18 +92,27 @@ export const en: Dictionary = {
       },
       {
         title: 'AutoEQ & parametric import',
-        detail: 'Search headphone profiles from AutoEQ or import custom ParametricEQ .txt curves.',
+        detail: 'Search headphone correction profiles from AutoEQ or import ParametricEQ .txt curves.',
       },
       {
-        title: 'Loudness & playback control',
-        detail: 'Four loudness profiles, skip silence, 0.5x–2.0x tempo, semitone pitch shift, and sleep timer.',
+        title: 'Loudness, tempo & pitch',
+        detail: 'Safe PCM loudness normalization, skip silence, 0.5x–2.0x tempo, semitone pitch shift, and sleep timer.',
       },
     ],
     eq: {
       title: 'VibeEQ Pro',
-      subtitle: 'Try presets or adjust frequency bands',
+      subtitle: 'Try presets or adjust frequency bands live',
       preampLabel: 'Preamp',
       resetLabel: 'Reset',
+      loudnessLabel: 'Loudness',
+      loudnessProfiles: [
+        { id: 'quiet', label: 'Quiet' },
+        { id: 'balanced', label: 'Balanced' },
+        { id: 'loud', label: 'Loud' },
+        { id: 'aggressive', label: 'Aggressive' },
+      ],
+      crossfadeLabel: 'Crossfade',
+      gaplessLabel: 'Gapless',
       presets: [
         { id: 'studio', label: 'Studio', summary: 'Balanced sub warmth with articulate upper presence' },
         { id: 'warmBass', label: 'Warm bass', summary: 'Measured low-end shelf with peak limiter protection' },
@@ -105,28 +122,34 @@ export const en: Dictionary = {
     },
   },
   lyrics: {
-    headline: 'Word-synced lyrics, offline romanization, and song recognition',
+    headline: 'Word-synced lyrics, offline romanization, and Shazam recognition',
     subtitle:
-      'Pull timed lyrics from 10+ sources including LRCLIB, BetterLyrics, and YouTube Native. Read Japanese, Korean, Mandarin, Arabic, or Thai scripts offline, or identify nearby songs with Shazam.',
+      'Pull timed lyrics from 10+ sources with manual timing offset and a built-in editor. Read seven writing systems offline, translate inline, or recognize songs playing nearby.',
     highlights: [
       {
         title: 'Offline multi-script romanization',
-        detail: 'Instant pronunciation lines for 7 writing systems with an option to display romanization first.',
+        detail: 'Instant pronunciation lines across 7 writing systems with an option to place romanization first.',
       },
       {
         title: 'Keyless & custom translation',
-        detail: 'Translate lyrics inline via free providers or connect your own OpenRouter, OpenAI, or Gemini key.',
+        detail: 'Translate lyrics inline via free providers or connect OpenRouter, OpenAI, or Gemini.',
       },
       {
         title: 'Acoustic song recognition',
-        detail: 'Identify songs through the microphone or Android internal audio, plus a Quick Settings tile.',
+        detail: 'Identify nearby tracks via microphone or Android 10+ internal audio, plus a Quick Settings tile.',
       },
     ],
+    scriptsLabel: 'Offline romanization scripts',
+    providersLabel: 'Synced lyric sources',
     stage: {
       sourceLabel: 'LRCLIB · Word-synced',
       romanizeToggle: 'Romanization',
       translateToggle: 'Translation',
-      shazamReady: 'Shazam match ready',
+      shazamIdle: 'Shazam acoustic match ready',
+      shazamListening: 'Sampling 16 kHz fingerprint…',
+      shazamMatched: 'Matched · Yoru no Kaze (Aoi Takahashi)',
+      shazamButtonIdle: 'Test scan',
+      shazamButtonListening: 'Listening',
       shazamDetail: 'Mic & Android 10+ internal audio',
       lines: [
         {
@@ -159,14 +182,21 @@ export const en: Dictionary = {
   privacy: {
     headline: 'Your library stays local, encrypted, and portable',
     subtitle:
-      'Start listening in Guest Mode immediately. Sign in only if you want two-way diff-only YouTube Music sync, and keep every playlist backed up in a portable archive.',
+      'Start in Guest Mode with zero telemetry. Connect YouTube Music only when you want diff-only two-way sync, and protect your data with scheduled .vibemusic.zip backups.',
+    importersLabel: 'Playlist & library importers',
     tabs: [
       {
         id: 'guest',
         label: 'Guest mode',
         headline: 'Full core experience with zero sign-in',
         description:
-          'Search YouTube Music, stream in the background, cache songs offline, use VibeEQ, read synced lyrics, and build playlists without connecting an account or entering any API key.',
+          'Search YouTube Music, stream in the background, cache songs offline, tune VibeEQ, read synced lyrics, and build playlists without an account or API key.',
+        flowTitle: 'Guest mode data path',
+        flowNodes: [
+          { label: 'YouTube Music catalog', sublabel: 'Anonymous stream · zero API keys', active: true },
+          { label: 'On-device SQLite (25 tables)', sublabel: 'Playlists, cache, lyrics & history', active: true },
+          { label: 'Telemetry & cloud account', sublabel: 'Disconnected · 0 bytes sent', active: false },
+        ],
         specs: [
           { label: 'Account required', value: 'None' },
           { label: 'Default telemetry', value: '0 bytes' },
@@ -183,9 +213,15 @@ export const en: Dictionary = {
         label: 'YouTube sync',
         headline: 'Two-way diff-only library sync',
         description:
-          'Sign in through Google or paste a session cookie when you want Liked Songs, Playlists, Albums, Artists, and Podcasts synced incrementally without flickering or disturbing local files.',
+          'Sign in via Google or session cookie to incrementally sync Liked Songs, Playlists, Albums, Artists, and Podcasts without flickering or overwriting local files.',
+        flowTitle: 'Encrypted diff-only sync path',
+        flowNodes: [
+          { label: 'Android Keystore / iOS Keychain', sublabel: 'Encrypted local session tokens', active: true },
+          { label: 'Diff-only two-way sync', sublabel: 'Updates changes without shelf noise', active: true },
+          { label: 'Local audio index', sublabel: 'Isolated safely from cloud changes', active: true },
+        ],
         specs: [
-          { label: 'Credential storage', value: 'Android Keystore / iOS Keychain' },
+          { label: 'Credential storage', value: 'Keystore / Keychain' },
           { label: 'Sync strategy', value: 'Diff-only incremental' },
           { label: 'Brand accounts', value: 'Channel switcher included' },
         ],
@@ -200,7 +236,13 @@ export const en: Dictionary = {
         label: 'Local & backup',
         headline: 'Local audio files & .vibemusic.zip backups',
         description:
-          'Scan MP3, M4A, AAC, FLAC, OGG, Opus, and WAV files with full ID3/MP4 tags. Protect your SQLite library and preferences with manual exports or scheduled 24-hour auto-backups.',
+          'Scan MP3, M4A, AAC, FLAC, OGG, Opus, and WAV files with ID3/MP4 metadata. Protect your SQLite library and preferences with manual or 24-hour auto-backups.',
+        flowTitle: 'Local storage & archive pipeline',
+        flowNodes: [
+          { label: 'Device music folders', sublabel: 'FLAC · OPUS · MP3 · M4A · WAV (read-only)', active: true },
+          { label: 'On-device SQLite index', sublabel: 'Removing index entry keeps original file', active: true },
+          { label: '.vibemusic.zip archive', sublabel: '24h auto-backup with rollback safety', active: true },
+        ],
         specs: [
           { label: 'Local formats', value: 'FLAC · OPUS · MP3 · M4A · WAV' },
           { label: 'Backup archive', value: '.vibemusic.zip (auto every 24h)' },
@@ -217,12 +259,18 @@ export const en: Dictionary = {
   download: {
     headline: 'Get VibeMusic on your device',
     subtitle:
-      'Android APK releases are published directly on the public VibeMusic GitHub repository. Core streaming, lyrics, VibeEQ, Shazam, offline downloads, and local audio work out of the box.',
+      'Signed Android APK releases are published directly on the public VibeMusic GitHub repository. Streaming, lyrics, VibeEQ, Shazam, offline downloads, and local audio work out of the box.',
+    phonePreview: {
+      homeTitle: 'Home',
+      speedDial: 'Speed dial',
+      quickPicks: 'Quick picks',
+      tabs: ['Home', 'Explore', 'Search', 'Library'],
+    },
     android: {
       title: 'Android',
       status: 'Available now',
       requirement: 'Android 7.0+ (API 24)',
-      summary: 'Direct signed APK from GitHub Releases with background playback, Android Auto, and 4 home screen widgets.',
+      summary: 'Direct APK from GitHub Releases with background playback, Android Auto, and 4 home screen widgets.',
       cta: 'Download latest APK',
       highlights: [
         'Zero API keys or account required',
@@ -234,7 +282,7 @@ export const en: Dictionary = {
       title: 'iOS',
       status: 'Coming soon',
       requirement: 'iOS 15.0+',
-      summary: 'Native AVAudioSession, WidgetKit, and iOS Keychain support are part of the Flutter codebase. Public distribution will follow Android releases.',
+      summary: 'Native AVAudioSession, WidgetKit, and iOS Keychain support live in the Flutter codebase. Public iOS builds will follow Android releases.',
       cta: 'Follow releases on GitHub',
       highlights: [
         'AVAudioSession & lockscreen controls',
@@ -246,29 +294,36 @@ export const en: Dictionary = {
     steps: [
       {
         title: 'Download the APK',
-        detail: 'Grab the latest release build from the public vibemusic GitHub Releases page.',
+        detail: 'Grab the latest build from the public vibemusic GitHub Releases page.',
       },
       {
         title: 'Install and listen',
-        detail: 'Open VibeMusic directly in Guest Mode — search, play, and tune VibeEQ immediately.',
+        detail: 'Launch directly in Guest Mode — search, play, and tune VibeEQ immediately.',
       },
       {
-        title: 'Sync or add local files',
-        detail: 'Optionally connect YouTube Music for diff-only sync or add your local FLAC/MP3 folders.',
+        title: 'Sync or scan local audio',
+        detail: 'Optionally connect YouTube Music or scan your device FLAC/MP3 folders.',
       },
     ],
   },
   contact: {
     headline: 'Send a note to the maker',
     subtitle:
-      'Questions about releases, bug reports, feature feedback, or collaboration — compose your subject and message here to open it directly addressed to auni4040@gmail.com.',
+      'Questions about releases, bug reports, feature feedback, or collaboration — pick a topic or write your own subject and message addressed directly to auni4040@gmail.com.',
     directEmailLabel: 'Direct email',
     copyEmail: 'Copy email',
     copiedEmail: 'Copied',
     githubLabel: 'Public repository & releases',
     githubLinkText: 'github.com/Khairul2991/vibemusic',
     helperNote:
-      'Submitting opens your default email app with the recipient, subject, and message pre-filled — zero third-party limits and zero data stored on external servers.',
+      'Submitting opens your default email app with recipient, subject, and message pre-filled — zero third-party limits and zero data stored externally.',
+    topicsLabel: 'Quick subject',
+    topics: [
+      { label: 'Bug report', subject: 'VibeMusic Bug Report' },
+      { label: 'Feature idea', subject: 'VibeMusic Feature Feedback' },
+      { label: 'Release question', subject: 'Question about VibeMusic Release' },
+      { label: 'Collaboration', subject: 'VibeMusic Collaboration Inquiry' },
+    ],
     form: {
       nameLabel: 'Your name',
       namePlaceholder: 'Alex Rivera',

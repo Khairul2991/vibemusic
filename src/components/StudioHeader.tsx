@@ -35,7 +35,7 @@ export function StudioHeader({ activeSection, onNavigate }: StudioHeaderProps) {
         borderColor: 'var(--border-hairline)',
       }}
     >
-      <div className="mx-auto flex h-full max-w-[1200px] items-center justify-between px-4 sm:px-6 lg:px-10">
+      <div className="mx-auto flex h-full max-w-[1360px] items-center justify-between px-4 sm:px-6 lg:px-12">
         {/* Brand lockup */}
         <button
           type="button"

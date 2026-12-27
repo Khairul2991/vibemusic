@@ -8,6 +8,7 @@ import { VibeLogoMark } from '../components/VibeLogoMark';
 export function ContactFooterSection() {
   const { t } = useLanguage();
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [selectedSubject, setSelectedSubject] = useState<string | undefined>(undefined);
 
   const handleCopyEmail = async () => {
     try {
@@ -20,18 +21,51 @@ export function ContactFooterSection() {
   };
 
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="viewport-slide">
-      <div className="slide-inner-footer">
-        {/* Main contact area centered vertically */}
-        <div className="my-auto grid grid-cols-1 items-center gap-5 lg:grid-cols-12 lg:gap-10">
-          {/* Left column: context + direct email copy + public repo */}
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="viewport-slide slide-chamber"
+    >
+      <div aria-hidden="true" className="studio-grid-overlay" />
+
+      <div className="slide-inner-framed">
+        {/* Main contact grid centered vertically */}
+        <div className="my-auto grid grid-cols-1 items-center gap-5 lg:grid-cols-12 lg:gap-12">
+          {/* Left column: context + 1-click quick subject chips + direct email & GitHub */}
           <div className="lg:col-span-5">
             <h2 id="contact-heading" className="heading-section">
               {t.contact.headline}
             </h2>
             <p className="body-lead mt-2.5">{t.contact.subtitle}</p>
 
-            {/* Direct email & GitHub links */}
+            {/* 1-click subject topic chips */}
+            <div className="mt-4 hidden sm:block">
+              <p className="text-[11px] font-medium text-[var(--text-muted)]">
+                {t.contact.topicsLabel}
+              </p>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {t.contact.topics.map((topic) => {
+                  const active = selectedSubject === topic.subject;
+                  return (
+                    <button
+                      key={topic.label}
+                      type="button"
+                      onClick={() => setSelectedSubject(topic.subject)}
+                      className="h-8 rounded-[7px] border px-2.5 text-[12px] font-medium transition-colors cursor-pointer"
+                      style={{
+                        backgroundColor: active ? 'var(--accent-muted)' : 'var(--surface-card)',
+                        borderColor: active ? 'var(--accent)' : 'var(--border-hairline)',
+                        color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
+                      }}
+                    >
+                      {topic.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Direct email & GitHub card */}
             <div
               className="mt-4 divide-y rounded-[12px] border"
               style={{
@@ -39,7 +73,7 @@ export function ContactFooterSection() {
                 borderColor: 'var(--border-hairline)',
               }}
             >
-              <div className="flex items-center justify-between gap-3 px-3.5 py-2.5">
+              <div className="flex items-center justify-between gap-3 px-4 py-3">
                 <div className="min-w-0">
                   <p className="text-[11px] text-[var(--text-muted)]">{t.contact.directEmailLabel}</p>
                   <a
@@ -66,7 +100,7 @@ export function ContactFooterSection() {
               </div>
 
               <div
-                className="hidden sm:flex items-center justify-between gap-3 px-3.5 py-2.5"
+                className="hidden sm:flex items-center justify-between gap-3 px-4 py-3"
                 style={{ borderColor: 'var(--border-hairline)' }}
               >
                 <div className="min-w-0">
@@ -89,15 +123,15 @@ export function ContactFooterSection() {
             </p>
           </div>
 
-          {/* Right column: mailto subject + message form */}
+          {/* Right column: mailto subject + message compose form */}
           <div className="lg:col-span-7">
-            <ContactForm />
+            <ContactForm presetSubject={selectedSubject} />
           </div>
         </div>
 
-        {/* Quiet bottom studio footer docked cleanly inside slide 06 */}
+        {/* Docked bottom studio footer inside Slide 06 */}
         <footer
-          className="flex flex-wrap items-center justify-between gap-2 border-t py-3 text-[12px] text-[var(--text-muted)]"
+          className="flex flex-wrap items-center justify-between gap-2 border-t py-3.5 text-[12px] text-[var(--text-muted)]"
           style={{ borderColor: 'var(--border-hairline)' }}
         >
           <div className="flex items-center gap-2">

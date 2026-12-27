@@ -40,6 +40,11 @@ export function HeroPlayerDeck() {
     return () => window.clearInterval(timer);
   }, [isPlaying, track.durationSec, tracks.length]);
 
+  const handleSelectTrack = (idx: number) => {
+    setTrackIdx(idx);
+    setElapsed(24);
+  };
+
   const handlePrev = () => {
     setTrackIdx((idx) => (idx - 1 + tracks.length) % tracks.length);
     setElapsed(18);
@@ -52,10 +57,10 @@ export function HeroPlayerDeck() {
 
   return (
     <div
-      className="w-full max-w-[440px] overflow-hidden rounded-[16px] border"
+      className="w-full max-w-[496px] overflow-hidden rounded-[16px] border"
       style={{
         backgroundColor: 'var(--surface-card)',
-        borderColor: 'var(--border-hairline)',
+        borderColor: 'var(--border-strong)',
         boxShadow: 'var(--shadow-console)',
       }}
     >
@@ -86,7 +91,7 @@ export function HeroPlayerDeck() {
       <div className="p-4 sm:p-5">
         <div className="flex items-center gap-4">
           <div
-            className="relative h-[88px] w-[88px] sm:h-[116px] sm:w-[116px] shrink-0 overflow-hidden rounded-[10px] border"
+            className="relative h-[88px] w-[88px] sm:h-[124px] sm:w-[124px] shrink-0 overflow-hidden rounded-[10px] border"
             style={{
               borderColor: 'var(--border-hairline)',
               backgroundColor: 'var(--surface-raised)',
@@ -95,14 +100,14 @@ export function HeroPlayerDeck() {
             <img
               src={track.cover}
               alt={track.coverAlt}
-              width={116}
-              height={116}
+              width={124}
+              height={124}
               className="h-full w-full object-cover"
             />
           </div>
 
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[18px] font-medium leading-snug text-[var(--text-primary)]">
+            <p className="truncate text-[18px] sm:text-[20px] font-medium leading-snug text-[var(--text-primary)]">
               {track.title}
             </p>
             <p className="mt-0.5 truncate text-[14px] text-[var(--text-secondary)]">
@@ -157,9 +162,9 @@ export function HeroPlayerDeck() {
         </div>
 
         {/* Tactile transport row */}
-        <div className="mt-3 flex items-center justify-between">
-          <div className="flex items-center gap-2 text-[var(--text-muted)]">
-            <SlidersHorizontal size={16} strokeWidth={1.5} aria-hidden="true" />
+        <div className="mt-2.5 flex items-center justify-between">
+          <div className="flex items-center gap-1.5 text-[var(--text-muted)]">
+            <SlidersHorizontal size={15} strokeWidth={1.5} aria-hidden="true" />
             <span className="font-mono-tabular text-[11px]">VibeEQ · Studio</span>
           </div>
 
@@ -199,9 +204,48 @@ export function HeroPlayerDeck() {
           </div>
 
           <div className="flex items-center gap-1.5 text-[var(--text-muted)]">
-            <Volume2 size={16} strokeWidth={1.5} aria-hidden="true" />
+            <Volume2 size={15} strokeWidth={1.5} aria-hidden="true" />
             <span className="font-mono-tabular text-[11px]">-1.2 dB</span>
           </div>
+        </div>
+
+        {/* Clickable 3-track studio sleeve shelf (desktop & tablet) */}
+        <div
+          className="mt-4 hidden sm:grid grid-cols-3 gap-2 border-t pt-3.5"
+          style={{ borderColor: 'var(--border-hairline)' }}
+        >
+          {tracks.map((item, idx) => {
+            const selected = idx === trackIdx;
+            return (
+              <button
+                key={item.title}
+                type="button"
+                onClick={() => handleSelectTrack(idx)}
+                className="flex items-center gap-2 rounded-[8px] border p-1.5 text-left transition-colors cursor-pointer"
+                style={{
+                  backgroundColor: selected ? 'var(--surface-raised)' : 'transparent',
+                  borderColor: selected ? 'var(--accent)' : 'var(--border-hairline)',
+                }}
+              >
+                <img
+                  src={item.cover}
+                  alt=""
+                  aria-hidden="true"
+                  width={28}
+                  height={28}
+                  className="h-7 w-7 shrink-0 rounded-[4px] object-cover"
+                />
+                <div className="min-w-0">
+                  <p className="truncate text-[11px] font-medium text-[var(--text-primary)]">
+                    {item.title}
+                  </p>
+                  <p className="font-mono-tabular truncate text-[10px] text-[var(--text-muted)]">
+                    {formatTime(item.durationSec)}
+                  </p>
+                </div>
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -227,9 +271,9 @@ export function HeroPlayerDeck() {
               src={nextTrack.cover}
               alt=""
               aria-hidden="true"
-              width={32}
-              height={32}
-              className="h-8 w-8 shrink-0 rounded-[4px] object-cover"
+              width={30}
+              height={30}
+              className="h-7.5 w-7.5 shrink-0 rounded-[4px] object-cover"
             />
             <div className="min-w-0">
               <p className="truncate text-[12px] font-medium text-[var(--text-primary)]">

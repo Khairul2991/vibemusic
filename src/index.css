@@ -97,6 +97,7 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  background-color: var(--surface-base);
   border-bottom: 1px solid var(--border-hairline);
 }
 
@@ -104,26 +105,72 @@
   border-bottom: none;
 }
 
+/* Recessed architectural studio chamber alternating with surface-base slides */
+.slide-chamber {
+  background-color: var(--surface-deep);
+  background-image: radial-gradient(
+    ellipse 80% 55% at 50% 0%,
+    var(--studio-spotlight) 0%,
+    transparent 72%
+  );
+}
+
+/* Soft studio skylight on surface-base slides */
+.slide-canvas-lit {
+  background-color: var(--surface-base);
+  background-image: radial-gradient(
+    ellipse 70% 50% at 78% 12%,
+    var(--studio-spotlight-soft) 0%,
+    transparent 70%
+  );
+}
+
+/* Precision architectural acoustic console hairline grid with soft edge fade */
+.studio-grid-overlay {
+  pointer-events: none;
+  position: absolute;
+  inset: var(--nav-height) 0 0 0;
+  background-image:
+    linear-gradient(to right, var(--grid-hairline) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-hairline) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 48%, #000 35%, transparent 92%);
+  mask-image: radial-gradient(ellipse 85% 80% at 50% 48%, #000 35%, transparent 92%);
+}
+
+/* Wider architectural frames so 1440px-1920px viewports feel intentionally composed */
 .slide-inner {
+  position: relative;
+  z-index: 10;
   width: 100%;
-  max-width: 1200px;
+  max-width: 1360px;
   height: calc(100dvh - var(--nav-height));
   margin: 0 auto;
-  padding: clamp(16px, 3vh, 36px) clamp(16px, 3vw, 40px);
+  padding: clamp(16px, 2.8vh, 36px) clamp(16px, 3.2vw, 48px);
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
 
-.slide-inner-footer {
+.slide-inner-framed {
+  position: relative;
+  z-index: 10;
   width: 100%;
-  max-width: 1200px;
+  max-width: 1360px;
   height: calc(100dvh - var(--nav-height));
   margin: 0 auto;
-  padding: clamp(16px, 2.5vh, 28px) clamp(16px, 3vw, 40px) 0;
+  padding: clamp(16px, 2.8vh, 32px) clamp(16px, 3.2vw, 48px) 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+}
+
+.slide-inner-split {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: calc(100dvh - var(--nav-height));
+  display: grid;
 }
 
 /* Typography helpers honoring 400/500/600 and tabular figures */
@@ -133,16 +180,16 @@
 }
 
 .heading-hero {
-  font-size: clamp(1.85rem, 3.8vw, 3.15rem);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
+  font-size: clamp(2rem, 4.3vw, 3.65rem);
+  line-height: 1.05;
+  letter-spacing: -0.032em;
   font-weight: 500;
 }
 
 .heading-section {
-  font-size: clamp(1.5rem, 2.8vw, 2.35rem);
-  line-height: 1.14;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.6rem, 3vw, 2.55rem);
+  line-height: 1.12;
+  letter-spacing: -0.026em;
   font-weight: 500;
 }
 
@@ -153,7 +200,7 @@
   max-width: 58ch;
 }
 
-/* Precision hairline range inputs for VibeEQ */
+/* Precision hairline range inputs for VibeEQ & Player */
 .studio-slider {
   -webkit-appearance: none;
   appearance: none;
@@ -244,7 +291,8 @@
   }
 
   .slide-inner,
-  .slide-inner-footer {
+  .slide-inner-framed,
+  .slide-inner-split {
     height: auto;
     min-height: calc(100dvh - var(--nav-height));
   }

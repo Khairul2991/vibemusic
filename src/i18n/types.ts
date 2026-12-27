@@ -11,11 +11,19 @@ export interface EqPresetCopy {
   summary: string;
 }
 
+export interface PrivacyFlowNode {
+  label: string;
+  sublabel: string;
+  active: boolean;
+}
+
 export interface PrivacyTabCopy {
   id: 'guest' | 'sync' | 'local';
   label: string;
   headline: string;
   description: string;
+  flowTitle: string;
+  flowNodes: PrivacyFlowNode[];
   specs: { label: string; value: string }[];
   guarantees: string[];
 }
@@ -44,7 +52,9 @@ export interface Dictionary {
     subtitle: string;
     primaryCta: string;
     secondaryCta: string;
-    specLine: string;
+    sceneAltDark: string;
+    sceneAltLight: string;
+    bottomSpecs: { label: string; value: string }[];
     player: {
       nowPlaying: string;
       upNext: string;
@@ -74,6 +84,10 @@ export interface Dictionary {
       subtitle: string;
       preampLabel: string;
       resetLabel: string;
+      loudnessLabel: string;
+      loudnessProfiles: { id: 'quiet' | 'balanced' | 'loud' | 'aggressive'; label: string }[];
+      crossfadeLabel: string;
+      gaplessLabel: string;
       presets: EqPresetCopy[];
     };
   };
@@ -81,11 +95,17 @@ export interface Dictionary {
     headline: string;
     subtitle: string;
     highlights: { title: string; detail: string }[];
+    scriptsLabel: string;
+    providersLabel: string;
     stage: {
       sourceLabel: string;
       romanizeToggle: string;
       translateToggle: string;
-      shazamReady: string;
+      shazamIdle: string;
+      shazamListening: string;
+      shazamMatched: string;
+      shazamButtonIdle: string;
+      shazamButtonListening: string;
       shazamDetail: string;
       lines: {
         time: string;
@@ -98,11 +118,18 @@ export interface Dictionary {
   privacy: {
     headline: string;
     subtitle: string;
+    importersLabel: string;
     tabs: PrivacyTabCopy[];
   };
   download: {
     headline: string;
     subtitle: string;
+    phonePreview: {
+      homeTitle: string;
+      speedDial: string;
+      quickPicks: string;
+      tabs: [string, string, string, string];
+    };
     android: {
       title: string;
       status: string;
@@ -131,6 +158,8 @@ export interface Dictionary {
     githubLabel: string;
     githubLinkText: string;
     helperNote: string;
+    topicsLabel: string;
+    topics: { label: string; subject: string }[];
     form: {
       nameLabel: string;
       namePlaceholder: string;

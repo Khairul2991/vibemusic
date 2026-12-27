@@ -5,30 +5,36 @@ export function AudioEngineSection() {
   const { t } = useLanguage();
 
   return (
-    <section id="audio" aria-labelledby="audio-heading" className="viewport-slide">
+    <section
+      id="audio"
+      aria-labelledby="audio-heading"
+      className="viewport-slide slide-chamber"
+    >
+      <div aria-hidden="true" className="studio-grid-overlay" />
+
       <div className="slide-inner">
-        <div className="grid grid-cols-1 items-center gap-4 sm:gap-6 lg:grid-cols-12 lg:gap-10">
-          {/* Left column: headline & hairline-separated capability rows */}
+        <div className="grid grid-cols-1 items-center gap-5 sm:gap-7 lg:grid-cols-12 lg:gap-12">
+          {/* Left column: headline & architectural hairline feature list */}
           <div className="lg:col-span-5">
             <h2 id="audio-heading" className="heading-section">
               {t.audio.headline}
             </h2>
-            <p className="body-lead mt-2.5 sm:mt-3">{t.audio.subtitle}</p>
+            <p className="body-lead mt-3">{t.audio.subtitle}</p>
 
             <dl
-              className="mt-4 sm:mt-5 hidden sm:block divide-y border-t border-b"
+              className="mt-6 hidden sm:block divide-y border-t border-b"
               style={{ borderColor: 'var(--border-hairline)' }}
             >
               {t.audio.features.map((feat) => (
                 <div
                   key={feat.title}
-                  className="py-2.5 sm:py-3"
+                  className="py-3.5"
                   style={{ borderColor: 'var(--border-hairline)' }}
                 >
-                  <dt className="text-[14px] font-medium text-[var(--text-primary)]">
+                  <dt className="text-[15px] font-medium text-[var(--text-primary)]">
                     {feat.title}
                   </dt>
-                  <dd className="mt-0.5 text-[13px] leading-snug text-[var(--text-secondary)]">
+                  <dd className="mt-1 text-[13px] leading-relaxed text-[var(--text-secondary)]">
                     {feat.detail}
                   </dd>
                 </div>
@@ -36,7 +42,7 @@ export function AudioEngineSection() {
             </dl>
           </div>
 
-          {/* Right column: live VibeEQ Pro parametric oscilloscope */}
+          {/* Right column: wide VibeEQ Pro studio DSP rack */}
           <div className="lg:col-span-7">
             <VibeEqOscilloscope />
           </div>

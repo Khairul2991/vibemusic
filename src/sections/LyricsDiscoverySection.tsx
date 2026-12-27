@@ -1,23 +1,56 @@
 import { useLanguage } from '../i18n/LanguageContext';
 import { SyncedLyricsStage } from '../components/SyncedLyricsStage';
 
+const SUPPORTED_SCRIPTS = [
+  '日本語',
+  '한국어',
+  '中文',
+  'العربية',
+  'ไทย',
+  'हिन्दी',
+  'Кириллица',
+] as const;
+
+const LYRIC_PROVIDERS = [
+  'LRCLIB',
+  'BetterLyrics',
+  'YouTube Native',
+  'Unison',
+  'Paxsenix',
+  'RichSync',
+] as const;
+
 export function LyricsDiscoverySection() {
   const { t } = useLanguage();
 
   return (
-    <section id="lyrics" aria-labelledby="lyrics-heading" className="viewport-slide">
-      <div className="slide-inner">
-        <div className="grid grid-cols-1 items-center gap-4 sm:gap-6 lg:grid-cols-12 lg:gap-10">
-          {/* Interactive stage sits left on desktop for editorial pacing */}
-          <div className="order-2 lg:order-1 lg:col-span-6">
+    <section
+      id="lyrics"
+      aria-labelledby="lyrics-heading"
+      className="viewport-slide slide-canvas-lit"
+    >
+      {/* Full-height edge-to-edge 50/50 split on desktop for distinct pacing */}
+      <div className="slide-inner-split grid-cols-1 lg:grid-cols-2">
+        {/* Left half: recessed chamber holding the interactive Lyrics & Shazam stage */}
+        <div
+          className="order-2 lg:order-1 flex items-center justify-center px-4 sm:px-8 lg:px-12 py-4 lg:py-8 lg:border-r"
+          style={{
+            backgroundColor: 'var(--surface-deep)',
+            borderColor: 'var(--border-hairline)',
+          }}
+        >
+          <div className="w-full max-w-[580px]">
             <SyncedLyricsStage />
           </div>
+        </div>
 
-          <div className="order-1 lg:order-2 lg:col-span-6">
+        {/* Right half: editorial explanation + 7-script & lyric provider specification strip */}
+        <div className="order-1 lg:order-2 flex items-center justify-center px-4 sm:px-8 lg:px-12 py-4 lg:py-8">
+          <div className="w-full max-w-[560px]">
             <h2 id="lyrics-heading" className="heading-section">
               {t.lyrics.headline}
             </h2>
-            <p className="body-lead mt-2.5 sm:mt-3">{t.lyrics.subtitle}</p>
+            <p className="body-lead mt-3">{t.lyrics.subtitle}</p>
 
             <dl
               className="mt-5 hidden lg:block divide-y border-t border-b"
@@ -38,6 +71,49 @@ export function LyricsDiscoverySection() {
                 </div>
               ))}
             </dl>
+
+            {/* Scripts & providers architecture strip */}
+            <div className="mt-5 hidden sm:grid grid-cols-2 gap-4">
+              <div>
+                <p className="text-[11px] font-medium text-[var(--text-muted)]">
+                  {t.lyrics.scriptsLabel}
+                </p>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {SUPPORTED_SCRIPTS.map((script) => (
+                    <span
+                      key={script}
+                      className="rounded-[6px] border px-2 py-0.5 text-[12px] text-[var(--text-secondary)]"
+                      style={{
+                        backgroundColor: 'var(--surface-card)',
+                        borderColor: 'var(--border-hairline)',
+                      }}
+                    >
+                      {script}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <p className="text-[11px] font-medium text-[var(--text-muted)]">
+                  {t.lyrics.providersLabel}
+                </p>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {LYRIC_PROVIDERS.map((provider) => (
+                    <span
+                      key={provider}
+                      className="font-mono-tabular rounded-[6px] border px-2 py-0.5 text-[11px] text-[var(--text-secondary)]"
+                      style={{
+                        backgroundColor: 'var(--surface-card)',
+                        borderColor: 'var(--border-hairline)',
+                      }}
+                    >
+                      {provider}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
