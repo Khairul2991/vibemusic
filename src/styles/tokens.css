@@ -40,12 +40,18 @@
   --hero-scrim-left: rgba(13, 20, 31, 0.94);
   --hero-scrim-mid: rgba(13, 20, 31, 0.72);
   --hero-scrim-right: rgba(13, 20, 31, 0.38);
+  --hero-scrim-mobile-top: rgba(13, 20, 31, 0.92);
+  --hero-scrim-mobile-mid: rgba(13, 20, 31, 0.76);
+  --hero-scrim-mobile-bottom: rgba(8, 13, 20, 0.96);
   --hero-vignette-bottom: rgba(8, 13, 20, 0.92);
 
   --shadow-console: 0 24px 56px rgba(3, 7, 13, 0.52);
   --shadow-soft: 0 10px 28px rgba(3, 7, 13, 0.34);
 
   --nav-height: 56px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --nav-offset: calc(var(--nav-height) + var(--safe-top));
   --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
   --font-sans: 'Instrument Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
@@ -87,6 +93,9 @@
   --hero-scrim-left: rgba(242, 246, 251, 0.94);
   --hero-scrim-mid: rgba(242, 246, 251, 0.72);
   --hero-scrim-right: rgba(242, 246, 251, 0.34);
+  --hero-scrim-mobile-top: rgba(242, 246, 251, 0.93);
+  --hero-scrim-mobile-mid: rgba(242, 246, 251, 0.78);
+  --hero-scrim-mobile-bottom: rgba(227, 236, 246, 0.96);
   --hero-vignette-bottom: rgba(227, 236, 246, 0.92);
 
   --shadow-console: 0 22px 48px rgba(19, 34, 53, 0.11);

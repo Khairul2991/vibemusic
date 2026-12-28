@@ -28,6 +28,12 @@ export interface PrivacyTabCopy {
   guarantees: string[];
 }
 
+export interface FaqItemCopy {
+  id: string;
+  question: string;
+  answer: string;
+}
+
 export interface Dictionary {
   meta: {
     title: string;
@@ -38,6 +44,7 @@ export interface Dictionary {
     lyrics: string;
     privacy: string;
     download: string;
+    faq: string;
     contact: string;
     openMenu: string;
     closeMenu: string;
@@ -155,6 +162,13 @@ export interface Dictionary {
     };
     stepsTitle: string;
     steps: { title: string; detail: string }[];
+  };
+  faq: {
+    headline: string;
+    subtitle: string;
+    contactPrompt: string;
+    contactCta: string;
+    items: FaqItemCopy[];
   };
   contact: {
     headline: string;

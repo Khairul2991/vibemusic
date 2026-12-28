@@ -91,10 +91,10 @@ export function HeroPlayerDeck({ isActive }: HeroPlayerDeckProps) {
       </div>
 
       {/* Main sleeve & playback controls */}
-      <div className="p-4 sm:p-5">
-        <div className="flex items-center gap-4">
+      <div className="p-3.5 sm:p-5">
+        <div className="flex items-center gap-3 sm:gap-4">
           <div
-            className="relative h-[88px] w-[88px] sm:h-[124px] sm:w-[124px] shrink-0 overflow-hidden rounded-[10px] border"
+            className="relative h-[76px] w-[76px] sm:h-[124px] sm:w-[124px] shrink-0 overflow-hidden rounded-[10px] border"
             style={{
               borderColor: 'var(--border-hairline)',
               backgroundColor: 'var(--surface-raised)',
@@ -183,19 +183,21 @@ export function HeroPlayerDeck({ isActive }: HeroPlayerDeckProps) {
         </div>
 
         {/* Tactile transport row */}
-        <div className="mt-2.5 flex items-center justify-between">
-          <div className="flex items-center gap-1.5 text-[var(--text-muted)]">
-            <SlidersHorizontal size={15} strokeWidth={1.5} aria-hidden="true" />
-            <span className="font-mono-tabular text-[11px]">{t.hero.player.eqTag}</span>
+        <div className="mt-2.5 flex items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-1.5 text-[var(--text-muted)]">
+            <SlidersHorizontal size={15} strokeWidth={1.5} className="shrink-0" aria-hidden="true" />
+            <span className="font-mono-tabular hidden min-[400px]:inline truncate text-[11px]">
+              {t.hero.player.eqTag}
+            </span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <motion.button
               type="button"
               whileTap={{ scale: 0.9 }}
               onClick={handlePrev}
               aria-label={t.hero.player.prevLabel}
-              className="flex h-10 w-10 items-center justify-center rounded-lg transition-colors hover:bg-[var(--surface-raised)] cursor-pointer"
+              className="flex h-11 w-11 items-center justify-center rounded-lg transition-colors hover:bg-[var(--surface-raised)] cursor-pointer"
               style={{ color: 'var(--text-secondary)' }}
             >
               <SkipBack size={18} strokeWidth={1.5} aria-hidden="true" />
@@ -222,22 +224,24 @@ export function HeroPlayerDeck({ isActive }: HeroPlayerDeckProps) {
               whileTap={{ scale: 0.9 }}
               onClick={handleNext}
               aria-label={t.hero.player.nextLabel}
-              className="flex h-10 w-10 items-center justify-center rounded-lg transition-colors hover:bg-[var(--surface-raised)] cursor-pointer"
+              className="flex h-11 w-11 items-center justify-center rounded-lg transition-colors hover:bg-[var(--surface-raised)] cursor-pointer"
               style={{ color: 'var(--text-secondary)' }}
             >
               <SkipForward size={18} strokeWidth={1.5} aria-hidden="true" />
             </motion.button>
           </div>
 
-          <div className="flex items-center gap-1.5 text-[var(--text-muted)]">
-            <Volume2 size={15} strokeWidth={1.5} aria-hidden="true" />
-            <span className="font-mono-tabular text-[11px]">{t.hero.player.volumeTag}</span>
+          <div className="flex min-w-0 items-center gap-1.5 text-[var(--text-muted)]">
+            <Volume2 size={15} strokeWidth={1.5} className="shrink-0" aria-hidden="true" />
+            <span className="font-mono-tabular hidden min-[400px]:inline truncate text-[11px]">
+              {t.hero.player.volumeTag}
+            </span>
           </div>
         </div>
 
         {/* Clickable 3-track studio sleeve shelf with gliding active outline */}
         <div
-          className="mt-4 hidden sm:grid grid-cols-3 gap-2 border-t pt-3.5"
+          className="mt-3.5 sm:mt-4 grid grid-cols-3 gap-1.5 sm:gap-2 border-t pt-3 sm:pt-3.5"
           style={{ borderColor: 'var(--border-hairline)' }}
         >
           {tracks.map((item, idx) => {
@@ -248,7 +252,7 @@ export function HeroPlayerDeck({ isActive }: HeroPlayerDeckProps) {
                 type="button"
                 whileTap={{ scale: 0.97 }}
                 onClick={() => handleSelectTrack(idx)}
-                className="relative flex items-center gap-2 rounded-[8px] border p-1.5 text-left transition-colors hover:bg-[var(--surface-raised)] cursor-pointer"
+                className="relative flex min-h-[44px] sm:min-h-0 items-center gap-1.5 sm:gap-2 rounded-[8px] border p-1.5 text-left transition-colors hover:bg-[var(--surface-raised)] cursor-pointer"
                 style={{
                   borderColor: 'var(--border-hairline)',
                 }}
@@ -271,13 +275,13 @@ export function HeroPlayerDeck({ isActive }: HeroPlayerDeckProps) {
                   aria-hidden="true"
                   width={28}
                   height={28}
-                  className="relative z-10 h-7 w-7 shrink-0 rounded-[4px] object-cover"
+                  className="relative z-10 h-6 w-6 sm:h-7 sm:w-7 shrink-0 rounded-[4px] object-cover"
                 />
                 <div className="relative z-10 min-w-0">
                   <p className="truncate text-[11px] font-medium text-[var(--text-primary)]">
                     {item.title}
                   </p>
-                  <p className="font-mono-tabular truncate text-[10px] text-[var(--text-muted)]">
+                  <p className="font-mono-tabular hidden sm:block truncate text-[10px] text-[var(--text-muted)]">
                     {formatTime(item.durationSec)}
                   </p>
                 </div>

@@ -10,6 +10,7 @@ export const en: Dictionary = {
     lyrics: 'Lyrics',
     privacy: 'Privacy',
     download: 'Download',
+    faq: 'FAQ',
     contact: 'Contact',
     openMenu: 'Open navigation menu',
     closeMenu: 'Close navigation menu',
@@ -23,6 +24,7 @@ export const en: Dictionary = {
       { id: 'lyrics', label: 'Lyrics & Shazam' },
       { id: 'privacy', label: 'Offline & Privacy' },
       { id: 'download', label: 'Download' },
+      { id: 'faq', label: 'FAQ' },
       { id: 'contact', label: 'Contact' },
     ],
   },
@@ -315,6 +317,51 @@ export const en: Dictionary = {
       {
         title: 'Start listening',
         detail: 'Open VibeMusic to play right away, sign in to YouTube Music, or add songs from your phone.',
+      },
+    ],
+  },
+  faq: {
+    headline: 'Frequently asked questions',
+    subtitle:
+      'Straight answers about how VibeMusic works, music copyright, APK safety, updates, and supported devices.',
+    contactPrompt: 'Still have a question that is not listed here?',
+    contactCta: 'Send us a message',
+    items: [
+      {
+        id: 'piracy',
+        question: 'Does VibeMusic pirate music or host illegal downloads?',
+        answer:
+          'No. VibeMusic does not host, upload, or distribute any copyrighted music files on its own servers. It works as a third-party music player that streams audio directly from publicly available YouTube Music streams and plays local audio files (MP3, FLAC, WAV) already stored on your phone. Users should follow local copyright laws and support artists through official channels.',
+      },
+      {
+        id: 'free-playstore',
+        question: 'Is VibeMusic free, and why is it not on Google Play Store?',
+        answer:
+          'Yes, VibeMusic is completely free with no subscription and no ads. Google Play Store policies do not allow third-party YouTube clients that play audio in the background without ads, so official Android releases (APK) are published directly on GitHub Releases.',
+      },
+      {
+        id: 'safe-login',
+        question: 'Is it safe to install the APK and sign in with my Google account?',
+        answer:
+          'You can use VibeMusic without logging in at all (Guest Mode). Signing in with Google is completely optional and only used to sync your YouTube Music playlists and liked songs directly between your phone and YouTube — your login details stay protected on your device and are never sent to any developer server.',
+      },
+      {
+        id: 'which-apk',
+        question: 'Which APK file should I download on GitHub Releases?',
+        answer:
+          'For most modern Android phones, pick the arm64-v8a file (~28 MB) for the smallest download. Older 32-bit Android phones use armeabi-v7a (~27 MB), emulators use x86_64 (~30 MB), and the universal file (vibemusic-v1.0.0.apk, ~78 MB) works on any Android phone if you are unsure.',
+      },
+      {
+        id: 'updates',
+        question: 'How do app updates work when a new version is released?',
+        answer:
+          'VibeMusic automatically checks GitHub Releases for new versions and shows a notice once per new release. You can also check manually in Settings → About & Help, download and install updates right inside the app, and VibeMusic automatically deletes the temporary installer file after updating to keep your storage clean.',
+      },
+      {
+        id: 'offline-ios',
+        question: 'Can I listen offline, move playlists from Spotify, or use it on iPhone?',
+        answer:
+          'Yes — you can save songs for offline playback, play MP3/FLAC/WAV files from your phone, and bring playlists over from Spotify, Apple Music, Deezer, Tidal, or CSV/M3U files. Android 7.0+ is available now, while the iPhone (iOS) version is planned to follow.',
       },
     ],
   },

@@ -30,10 +30,8 @@ export function ContactFooterSection({ isActive }: ContactFooterSectionProps) {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="viewport-slide slide-chamber"
+      className="viewport-slide slide-canvas-lit"
     >
-      <div aria-hidden="true" className="studio-grid-overlay" />
-
       <div className="slide-inner-framed">
         {/* Main contact grid centered vertically */}
         <div className="my-auto grid grid-cols-1 items-center gap-5 lg:grid-cols-12 lg:gap-12">
@@ -47,11 +45,11 @@ export function ContactFooterSection({ isActive }: ContactFooterSectionProps) {
             </RevealBlock>
 
             {/* 1-click subject topic chips with gliding active highlight */}
-            <RevealBlock isActive={isActive} delay={0.09} yOffset={14} className="mt-4 hidden sm:block">
+            <RevealBlock isActive={isActive} delay={0.09} yOffset={14} className="mt-4 block">
               <p className="text-[11px] font-medium text-[var(--text-muted)]">
                 {t.contact.topicsLabel}
               </p>
-              <div className="mt-2 flex flex-wrap gap-1.5">
+              <div className="mt-2 flex flex-wrap gap-2 sm:gap-1.5">
                 {t.contact.topics.map((topic) => {
                   const active = selectedSubject === topic.subject;
                   return (
@@ -60,7 +58,7 @@ export function ContactFooterSection({ isActive }: ContactFooterSectionProps) {
                       type="button"
                       whileTap={{ scale: 0.95 }}
                       onClick={() => setSelectedSubject(topic.subject)}
-                      className="relative h-8 rounded-[7px] border px-2.5 text-[12px] font-medium transition-colors cursor-pointer"
+                      className="relative min-h-[36px] sm:min-h-0 sm:h-8 rounded-[7px] border px-3 sm:px-2.5 text-[12px] font-medium transition-colors cursor-pointer"
                       style={{
                         backgroundColor: 'var(--surface-card)',
                         borderColor: 'var(--border-hairline)',
@@ -95,22 +93,22 @@ export function ContactFooterSection({ isActive }: ContactFooterSectionProps) {
                   borderColor: 'var(--border-hairline)',
                 }}
               >
-                <div className="flex items-center justify-between gap-3 px-4 py-3">
-                  <div className="min-w-0">
+                <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 px-3.5 sm:px-4 py-3">
+                  <div className="min-w-0 flex-1">
                     <p className="text-[11px] text-[var(--text-muted)]">{t.contact.directEmailLabel}</p>
                     <a
                       href={`mailto:${SITE_CONFIG.contactEmail}`}
-                      className="font-mono-tabular mt-0.5 inline-flex items-center gap-1.5 truncate text-[13px] font-medium text-[var(--text-primary)] hover:underline"
+                      className="font-mono-tabular mt-0.5 inline-flex max-w-full items-center gap-1.5 text-[13px] font-medium text-[var(--text-primary)] hover:underline"
                     >
-                      <Mail size={14} strokeWidth={1.5} style={{ color: 'var(--accent)' }} aria-hidden="true" />
-                      <span>{SITE_CONFIG.contactEmail}</span>
+                      <Mail size={14} strokeWidth={1.5} className="shrink-0" style={{ color: 'var(--accent)' }} aria-hidden="true" />
+                      <span className="truncate">{SITE_CONFIG.contactEmail}</span>
                     </a>
                   </div>
 
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="studio-btn-secondary inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[6px] px-2.5 text-[12px] font-medium cursor-pointer"
+                    className="studio-btn-secondary inline-flex min-h-[36px] sm:min-h-0 sm:h-8 shrink-0 items-center gap-1.5 rounded-[6px] px-3 sm:px-2.5 text-[12px] font-medium cursor-pointer"
                   >
                     <IconMorph iconKey={copiedEmail ? 'copied' : 'copy'}>
                       {copiedEmail ? (
@@ -124,7 +122,7 @@ export function ContactFooterSection({ isActive }: ContactFooterSectionProps) {
                 </div>
 
                 <div
-                  className="hidden sm:flex items-center justify-between gap-3 px-4 py-3"
+                  className="flex items-center justify-between gap-3 px-3.5 sm:px-4 py-3"
                   style={{ borderColor: 'var(--border-hairline)' }}
                 >
                   <div className="min-w-0">
@@ -133,16 +131,16 @@ export function ContactFooterSection({ isActive }: ContactFooterSectionProps) {
                       href={SITE_CONFIG.repoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group font-mono-tabular mt-0.5 inline-flex items-center gap-1 truncate text-[13px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline"
+                      className="group font-mono-tabular mt-0.5 inline-flex max-w-full items-center gap-1 text-[13px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline"
                     >
-                      <span>{t.contact.githubLinkText}</span>
-                      <ArrowUpRight size={13} strokeWidth={1.5} className="icon-nudge-up-right" aria-hidden="true" />
+                      <span className="truncate">{t.contact.githubLinkText}</span>
+                      <ArrowUpRight size={13} strokeWidth={1.5} className="icon-nudge-up-right shrink-0" aria-hidden="true" />
                     </a>
                   </div>
                 </div>
               </div>
 
-              <p className="mt-3 hidden lg:block text-[12px] leading-relaxed text-[var(--text-muted)]">
+              <p className="mt-3 text-[12px] leading-relaxed text-[var(--text-muted)]">
                 {t.contact.helperNote}
               </p>
             </RevealBlock>
@@ -154,17 +152,20 @@ export function ContactFooterSection({ isActive }: ContactFooterSectionProps) {
           </RevealBlock>
         </div>
 
-        {/* Docked bottom footer inside Slide 06 */}
+        {/* Docked bottom footer with safe-area bottom clearance */}
         <footer
-          className="flex flex-wrap items-center justify-between gap-2 border-t py-3.5 text-[12px] text-[var(--text-muted)]"
-          style={{ borderColor: 'var(--border-hairline)' }}
+          className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2 border-t pt-3.5 text-[12px] text-[var(--text-muted)]"
+          style={{
+            borderColor: 'var(--border-hairline)',
+            paddingBottom: 'max(16px, var(--safe-bottom))',
+          }}
         >
           <div className="flex items-center gap-2">
-            <VibeLogoMark size={16} className="text-[var(--text-secondary)]" />
+            <VibeLogoMark size={16} className="shrink-0 text-[var(--text-secondary)]" />
             <span>{t.contact.footer.tagline}</span>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <a
               href={SITE_CONFIG.releasesUrl}
               target="_blank"
@@ -173,7 +174,7 @@ export function ContactFooterSection({ isActive }: ContactFooterSectionProps) {
             >
               {t.contact.footer.releasesLink}
             </a>
-            <span className="font-mono-tabular hidden sm:inline">
+            <span className="font-mono-tabular">
               {t.contact.footer.privacyNote}
             </span>
           </div>

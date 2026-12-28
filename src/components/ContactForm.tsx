@@ -108,14 +108,14 @@ export function ContactForm({ presetSubject }: ContactFormProps) {
         boxShadow: 'var(--shadow-console)',
       }}
     >
-      {/* Optional Name & Email row */}
-      <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5">
+      {/* Optional Name & Email row (1-col on mobile, 2-col on sm+; 16px on mobile avoids iOS auto-zoom) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5">
         <div>
           <div className="mb-1 flex items-center justify-between">
             <label htmlFor="contact-name" className="text-[13px] font-medium text-[var(--text-primary)]">
               {f.nameLabel}
             </label>
-            <span className="hidden sm:inline text-[11px] text-[var(--text-muted)]">
+            <span className="text-[11px] text-[var(--text-muted)]">
               {f.optionalTag}
             </span>
           </div>
@@ -127,7 +127,7 @@ export function ContactForm({ presetSubject }: ContactFormProps) {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder={f.namePlaceholder}
-            className="h-10 w-full rounded-[8px] border px-3 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors"
+            className="min-h-[44px] sm:min-h-0 sm:h-10 w-full rounded-[8px] border px-3 text-[16px] sm:text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors"
             style={{
               backgroundColor: 'var(--surface-raised)',
               borderColor: 'var(--border-hairline)',
@@ -140,7 +140,7 @@ export function ContactForm({ presetSubject }: ContactFormProps) {
             <label htmlFor="contact-email" className="text-[13px] font-medium text-[var(--text-primary)]">
               {f.emailLabel}
             </label>
-            <span className="hidden sm:inline text-[11px] text-[var(--text-muted)]">
+            <span className="text-[11px] text-[var(--text-muted)]">
               {f.optionalTag}
             </span>
           </div>
@@ -165,7 +165,7 @@ export function ContactForm({ presetSubject }: ContactFormProps) {
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? 'contact-email-error' : undefined}
             placeholder={f.emailPlaceholder}
-            className="h-10 w-full rounded-[8px] border px-3 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors"
+            className="min-h-[44px] sm:min-h-0 sm:h-10 w-full rounded-[8px] border px-3 text-[16px] sm:text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors"
             style={{
               backgroundColor: 'var(--surface-raised)',
               borderColor: errors.email ? 'var(--negative)' : 'var(--border-hairline)',
@@ -216,7 +216,7 @@ export function ContactForm({ presetSubject }: ContactFormProps) {
           aria-invalid={Boolean(errors.subject)}
           aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
           placeholder={f.subjectPlaceholder}
-          className="h-10 w-full rounded-[8px] border px-3 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors"
+          className="min-h-[44px] sm:min-h-0 sm:h-10 w-full rounded-[8px] border px-3 text-[16px] sm:text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors"
           style={{
             backgroundColor: 'var(--surface-raised)',
             borderColor: errors.subject ? 'var(--negative)' : 'var(--border-hairline)',
@@ -266,7 +266,7 @@ export function ContactForm({ presetSubject }: ContactFormProps) {
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? 'contact-message-error' : undefined}
           placeholder={f.messagePlaceholder}
-          className="w-full resize-none rounded-[8px] border px-3 py-2.5 text-[14px] leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors"
+          className="w-full resize-none rounded-[8px] border px-3 py-2.5 text-[16px] sm:text-[14px] leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors"
           style={{
             backgroundColor: 'var(--surface-raised)',
             borderColor: errors.message ? 'var(--negative)' : 'var(--border-hairline)',
@@ -291,10 +291,10 @@ export function ContactForm({ presetSubject }: ContactFormProps) {
       </div>
 
       {/* Actions */}
-      <div className="mt-4 flex flex-wrap items-center gap-2.5">
+      <div className="mt-4 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5">
         <button
           type="submit"
-          className="studio-btn-primary inline-flex h-11 items-center gap-2 rounded-[8px] px-5 text-[14px] font-medium cursor-pointer"
+          className="studio-btn-primary inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[8px] px-5 text-[14px] font-medium cursor-pointer"
         >
           <Mail size={16} strokeWidth={1.5} className="icon-nudge-right" aria-hidden="true" />
           <span>{f.submitCta}</span>
@@ -303,7 +303,7 @@ export function ContactForm({ presetSubject }: ContactFormProps) {
         <button
           type="button"
           onClick={handleCopyComposed}
-          className="studio-btn-secondary inline-flex h-11 items-center gap-2 rounded-[8px] px-4 text-[13px] font-medium cursor-pointer"
+          className="studio-btn-secondary inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[8px] px-4 text-[13px] font-medium cursor-pointer"
         >
           <IconMorph iconKey={copiedMessage ? 'copied' : 'copy'}>
             {copiedMessage ? (

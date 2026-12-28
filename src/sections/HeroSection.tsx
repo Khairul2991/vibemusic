@@ -39,11 +39,20 @@ export function HeroSection({ isActive, onExplore }: HeroSectionProps) {
             className="absolute inset-0 h-full w-full object-cover object-right"
           />
         </AnimatePresence>
+        {/* Desktop directional studio scrim */}
         <div
-          className="absolute inset-0"
+          className="hidden lg:block absolute inset-0"
           style={{
             background:
               'linear-gradient(96deg, var(--hero-scrim-left) 0%, var(--hero-scrim-mid) 52%, var(--hero-scrim-right) 100%)',
+          }}
+        />
+        {/* Mobile vertical scrim keeping headline and player legible over backdrop */}
+        <div
+          className="lg:hidden absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, var(--hero-scrim-mobile-top) 0%, var(--hero-scrim-mobile-mid) 54%, var(--hero-scrim-mobile-bottom) 100%)',
           }}
         />
         <div
@@ -56,7 +65,7 @@ export function HeroSection({ isActive, onExplore }: HeroSectionProps) {
 
       {/* Full-height framed layout */}
       <div className="slide-inner-framed">
-        <div className="my-auto grid grid-cols-1 items-center gap-5 sm:gap-7 lg:grid-cols-12 lg:gap-12">
+        <div className="my-auto grid grid-cols-1 items-center gap-6 sm:gap-7 lg:grid-cols-12 lg:gap-12">
           {/* Left column: staggered headline, lead copy, and tactile CTAs */}
           <div className="lg:col-span-7">
             <RevealBlock isActive={isActive} delay={0.02} yOffset={20}>
@@ -66,16 +75,16 @@ export function HeroSection({ isActive, onExplore }: HeroSectionProps) {
             </RevealBlock>
 
             <RevealBlock isActive={isActive} delay={0.09} yOffset={16}>
-              <p className="body-lead mt-4 sm:mt-5">{t.hero.subtitle}</p>
+              <p className="body-lead mt-3.5 sm:mt-5">{t.hero.subtitle}</p>
             </RevealBlock>
 
             <RevealBlock isActive={isActive} delay={0.16} yOffset={14}>
-              <div className="mt-5 sm:mt-7 flex flex-wrap items-center gap-3">
+              <div className="mt-5 sm:mt-7 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
                 <a
                   href={SITE_CONFIG.releasesUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="studio-btn-primary inline-flex h-11 sm:h-12 items-center gap-2 rounded-[8px] px-5 sm:px-6 text-[14px] font-medium"
+                  className="studio-btn-primary inline-flex min-h-[44px] sm:h-12 items-center justify-center gap-2 rounded-[8px] px-5 sm:px-6 text-[14px] font-medium"
                 >
                   <Download size={16} strokeWidth={1.5} className="icon-nudge-down" aria-hidden="true" />
                   <span>{t.hero.primaryCta}</span>
@@ -84,7 +93,7 @@ export function HeroSection({ isActive, onExplore }: HeroSectionProps) {
                 <button
                   type="button"
                   onClick={onExplore}
-                  className="studio-btn-secondary inline-flex h-11 sm:h-12 items-center gap-2 rounded-[8px] px-4 sm:px-5 text-[14px] font-medium cursor-pointer"
+                  className="studio-btn-secondary inline-flex min-h-[44px] sm:h-12 items-center justify-center gap-2 rounded-[8px] px-4 sm:px-5 text-[14px] font-medium cursor-pointer"
                 >
                   <span>{t.hero.secondaryCta}</span>
                   <ArrowDown size={15} strokeWidth={1.5} className="icon-nudge-down" aria-hidden="true" />
@@ -104,8 +113,22 @@ export function HeroSection({ isActive, onExplore }: HeroSectionProps) {
           </RevealBlock>
         </div>
 
-        {/* Full-width docked bottom spec rail */}
+        {/* Full-width docked bottom spec rail (5-col desktop, compact 2x2 mobile grid) */}
         <RevealBlock isActive={isActive} delay={0.22} yOffset={12}>
+          <div
+            className="grid grid-cols-2 gap-x-4 gap-y-3 border-t py-4 md:hidden"
+            style={{ borderColor: 'var(--border-hairline)' }}
+          >
+            {t.hero.bottomSpecs.slice(0, 4).map((spec) => (
+              <div key={spec.label} className="min-w-0">
+                <p className="text-[11px] text-[var(--text-muted)]">{spec.label}</p>
+                <p className="font-mono-tabular mt-0.5 text-[12px] font-medium leading-snug text-[var(--text-primary)]">
+                  {spec.value}
+                </p>
+              </div>
+            ))}
+          </div>
+
           <div
             className="hidden md:grid grid-cols-5 divide-x border-t py-3.5"
             style={{ borderColor: 'var(--border-hairline)' }}

@@ -10,6 +10,7 @@ export const id: Dictionary = {
     lyrics: 'Lirik',
     privacy: 'Privasi',
     download: 'Unduh',
+    faq: 'FAQ',
     contact: 'Kontak',
     openMenu: 'Buka menu navigasi',
     closeMenu: 'Tutup menu navigasi',
@@ -23,6 +24,7 @@ export const id: Dictionary = {
       { id: 'lyrics', label: 'Lirik & Shazam' },
       { id: 'privacy', label: 'Offline & Privasi' },
       { id: 'download', label: 'Unduh' },
+      { id: 'faq', label: 'FAQ' },
       { id: 'contact', label: 'Kontak' },
     ],
   },
@@ -315,6 +317,51 @@ export const id: Dictionary = {
       {
         title: 'Mulai mendengarkan',
         detail: 'Buka VibeMusic untuk langsung memutar lagu, login YouTube Music, atau tambah lagu dari memori HP.',
+      },
+    ],
+  },
+  faq: {
+    headline: 'Pertanyaan yang sering ditanyakan',
+    subtitle:
+      'Jawaban jujur dan singkat seputar cara kerja VibeMusic, hak cipta musik, keamanan APK, pembaruan aplikasi, dan dukungan perangkat.',
+    contactPrompt: 'Masih ada pertanyaan lain yang belum terjawab di sini?',
+    contactCta: 'Kirim pesan ke kami',
+    items: [
+      {
+        id: 'piracy',
+        question: 'Apakah VibeMusic membajak musik (pirate music) atau ilegal?',
+        answer:
+          'Tidak. VibeMusic tidak menyimpan, mengunggah, maupun menyebarkan file musik bajakan di server mana pun. VibeMusic adalah aplikasi pemutar musik pihak ketiga yang memutar aliran audio langsung dari layanan YouTube Music yang terbuka untuk publik serta memutar file lagu pribadi (MP3, FLAC, WAV) yang sudah ada di memori HP Anda. Pengguna tetap dianjurkan mematuhi aturan hak cipta setempat dan mendukung musisi lewat jalur resmi.',
+      },
+      {
+        id: 'free-playstore',
+        question: 'Apakah VibeMusic gratis, dan kenapa tidak ada di Google Play Store?',
+        answer:
+          'Ya, VibeMusic sepenuhnya gratis tanpa biaya langganan dan tanpa iklan. Kebijakan Google Play Store tidak mengizinkan aplikasi pemutar YouTube pihak ketiga yang memutar musik saat layar mati tanpa iklan, sehingga file resmi Android (APK) dibagikan langsung lewat GitHub Releases.',
+      },
+      {
+        id: 'safe-login',
+        question: 'Apakah aman memasang APK ini dan login akun Google?',
+        answer:
+          'Anda bisa memakai VibeMusic sepenuhnya tanpa login (Mode Tamu). Masuk akun Google bersifat opsional dan hanya dipakai untuk menyamakan playlist serta lagu disukai langsung antara HP Anda dan YouTube Music — data login terlindungi di perangkat Anda sendiri dan tidak pernah dikirim ke server pengembang.',
+      },
+      {
+        id: 'which-apk',
+        question: 'File APK mana yang harus dipilih saat mengunduh di GitHub?',
+        answer:
+          'Untuk mayoritas HP Android modern, pilih file arm64-v8a (~28 MB) agar ukuran unduhan paling ringan. HP Android 32-bit lama memakai armeabi-v7a (~27 MB), emulator memakai x86_64 (~30 MB), atau pilih file universal (vibemusic-v1.0.0.apk, ~78 MB) yang cocok untuk semua jenis HP jika Anda ragu.',
+      },
+      {
+        id: 'updates',
+        question: 'Bagaimana cara memperbarui aplikasi saat ada versi baru?',
+        answer:
+          'VibeMusic otomatis mengecek rilis terbaru dari GitHub dan menampilkan pemberitahuan sekali untuk tiap versi baru. Anda juga bisa cek manual di Pengaturan → Tentang & bantuan, mengunduh serta memasang pembaruan langsung dari dalam aplikasi, dan file pemasang sementara otomatis dihapus setelah selesai diperbarui agar memori HP tetap lega.',
+      },
+      {
+        id: 'offline-ios',
+        question: 'Bisakah dipakai offline, pindah playlist dari Spotify, atau dipakai di iPhone?',
+        answer:
+          'Bisa — Anda dapat menyimpan lagu untuk didengar offline, memutar file MP3/FLAC/WAV di memori HP, serta memindahkan playlist dari Spotify, Apple Music, Deezer, Tidal, atau file CSV/M3U. Saat ini tersedia untuk Android 7.0+, sedangkan versi iPhone (iOS) sedang disiapkan menyusul.',
       },
     ],
   },

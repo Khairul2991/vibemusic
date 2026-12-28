@@ -29,7 +29,7 @@ export function AudioEngineSection({ isActive }: AudioEngineSectionProps) {
             </RevealBlock>
 
             <dl
-              className="mt-6 hidden sm:block divide-y border-t border-b"
+              className="mt-5 sm:mt-6 block divide-y border-t border-b"
               style={{ borderColor: 'var(--border-hairline)' }}
             >
               {t.audio.features.map((feat, idx) => (
@@ -38,10 +38,10 @@ export function AudioEngineSection({ isActive }: AudioEngineSectionProps) {
                   isActive={isActive}
                   delay={0.08 + idx * 0.055}
                   yOffset={14}
-                  className="py-3.5"
+                  className="py-3 sm:py-3.5"
                   style={{ borderColor: 'var(--border-hairline)' }}
                 >
-                  <dt className="text-[15px] font-medium text-[var(--text-primary)]">
+                  <dt className="text-[14px] sm:text-[15px] font-medium text-[var(--text-primary)]">
                     {feat.title}
                   </dt>
                   <dd className="mt-1 text-[13px] leading-relaxed text-[var(--text-secondary)]">

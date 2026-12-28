@@ -55,38 +55,38 @@ export function SyncedLyricsStage() {
 
       {/* Top control bar */}
       <div
-        className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-b px-4 py-3"
+        className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b px-4 py-3"
         style={{
           backgroundColor: 'var(--surface-deep)',
           borderColor: 'var(--border-hairline)',
         }}
       >
-        <div className="flex items-center gap-2.5">
+        <div className="flex min-w-0 items-center gap-2.5">
           <img
             src="./assets/covers/cover-tokyo-rain.jpg"
             alt=""
             aria-hidden="true"
             width={32}
             height={32}
-            className="h-8 w-8 rounded-[5px] object-cover"
+            className="h-8 w-8 shrink-0 rounded-[5px] object-cover"
           />
-          <div>
-            <p className="text-[13px] font-medium leading-tight text-[var(--text-primary)]">
+          <div className="min-w-0">
+            <p className="truncate text-[13px] font-medium leading-tight text-[var(--text-primary)]">
               Yoru no Kaze · Aoi Takahashi
             </p>
-            <p className="font-mono-tabular text-[11px] text-[var(--text-muted)]">
+            <p className="font-mono-tabular truncate text-[11px] text-[var(--text-muted)]">
               {t.lyrics.stage.sourceLabel}
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="grid grid-cols-2 sm:flex shrink-0 items-center gap-2 sm:gap-1.5">
           <motion.button
             type="button"
             whileTap={{ scale: 0.95 }}
             onClick={() => setShowRomanization((v) => !v)}
             aria-pressed={showRomanization}
-            className="inline-flex h-8 items-center gap-1.5 rounded-[8px] border px-2.5 text-[12px] font-medium transition-colors cursor-pointer"
+            className="inline-flex min-h-[40px] sm:min-h-0 sm:h-8 items-center justify-center gap-1.5 rounded-[8px] border px-2.5 text-[12px] font-medium transition-colors cursor-pointer"
             style={{
               backgroundColor: showRomanization ? 'var(--accent-muted)' : 'var(--surface-raised)',
               borderColor: showRomanization ? 'var(--accent)' : 'var(--border-hairline)',
@@ -94,7 +94,7 @@ export function SyncedLyricsStage() {
             }}
           >
             <Type size={13} strokeWidth={1.5} aria-hidden="true" />
-            <span>{t.lyrics.stage.romanizeToggle}</span>
+            <span className="truncate">{t.lyrics.stage.romanizeToggle}</span>
           </motion.button>
 
           <motion.button
@@ -102,7 +102,7 @@ export function SyncedLyricsStage() {
             whileTap={{ scale: 0.95 }}
             onClick={() => setShowTranslation((v) => !v)}
             aria-pressed={showTranslation}
-            className="inline-flex h-8 items-center gap-1.5 rounded-[8px] border px-2.5 text-[12px] font-medium transition-colors cursor-pointer"
+            className="inline-flex min-h-[40px] sm:min-h-0 sm:h-8 items-center justify-center gap-1.5 rounded-[8px] border px-2.5 text-[12px] font-medium transition-colors cursor-pointer"
             style={{
               backgroundColor: showTranslation ? 'var(--accent-muted)' : 'var(--surface-raised)',
               borderColor: showTranslation ? 'var(--accent)' : 'var(--border-hairline)',
@@ -110,7 +110,7 @@ export function SyncedLyricsStage() {
             }}
           >
             <Languages size={13} strokeWidth={1.5} aria-hidden="true" />
-            <span>{t.lyrics.stage.translateToggle}</span>
+            <span className="truncate">{t.lyrics.stage.translateToggle}</span>
           </motion.button>
         </div>
       </div>
@@ -125,7 +125,7 @@ export function SyncedLyricsStage() {
               type="button"
               whileTap={{ scale: 0.99 }}
               onClick={() => setActiveLineIdx(idx)}
-              className={`${idx === 3 ? 'hidden sm:flex' : 'flex'} relative w-full items-start gap-3 rounded-[10px] px-3.5 py-2 sm:py-2.5 text-left transition-colors cursor-pointer`}
+              className="relative flex w-full items-start gap-2.5 sm:gap-3 rounded-[10px] px-3 sm:px-3.5 py-2.5 text-left transition-colors cursor-pointer"
             >
               {isActive && (
                 <motion.span
@@ -195,7 +195,7 @@ export function SyncedLyricsStage() {
 
       {/* Interactive Shazam acoustic scanner with concentric ripple rings */}
       <div
-        className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-t px-4 py-3"
+        className="relative z-10 flex flex-col min-[420px]:flex-row min-[420px]:items-center justify-between gap-3 border-t px-4 py-3"
         style={{
           backgroundColor: 'var(--surface-deep)',
           borderColor: 'var(--border-hairline)',
@@ -236,12 +236,12 @@ export function SyncedLyricsStage() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.18, ease: STUDIO_EASE }}
-                className="truncate text-[12px] font-medium text-[var(--text-primary)]"
+                className="text-[12px] font-medium leading-snug text-[var(--text-primary)]"
               >
                 {shazamStatusText}
               </motion.p>
             </AnimatePresence>
-            <p className="font-mono-tabular hidden sm:block text-[11px] text-[var(--text-muted)]">
+            <p className="font-mono-tabular mt-0.5 text-[11px] text-[var(--text-muted)]">
               {t.lyrics.stage.shazamDetail}
             </p>
           </div>
@@ -251,7 +251,7 @@ export function SyncedLyricsStage() {
           type="button"
           onClick={handleShazamScan}
           disabled={shazamState === 'listening'}
-          className="studio-btn-secondary inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[7px] px-3 text-[12px] font-medium disabled:opacity-60 cursor-pointer"
+          className="studio-btn-secondary inline-flex min-h-[40px] sm:min-h-0 sm:h-8 w-full min-[420px]:w-auto shrink-0 items-center justify-center gap-1.5 rounded-[7px] px-3.5 text-[12px] font-medium disabled:opacity-60 cursor-pointer"
         >
           <span>
             {shazamState === 'listening'

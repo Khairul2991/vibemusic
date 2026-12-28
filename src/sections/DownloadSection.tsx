@@ -71,10 +71,10 @@ export function DownloadSection({ isActive }: DownloadSectionProps) {
                     {android.summary}
                   </p>
 
-                  <ul className="mt-4 hidden sm:flex flex-col gap-2">
+                  <ul className="mt-4 flex flex-col gap-2">
                     {android.highlights.map((item) => (
-                      <li key={item} className="flex items-center gap-2 text-[13px] text-[var(--text-secondary)]">
-                        <Check size={14} strokeWidth={1.75} style={{ color: 'var(--accent)' }} aria-hidden="true" />
+                      <li key={item} className="flex items-start gap-2 text-[13px] text-[var(--text-secondary)]">
+                        <Check size={14} strokeWidth={1.75} className="mt-0.5 shrink-0" style={{ color: 'var(--accent)' }} aria-hidden="true" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -86,7 +86,7 @@ export function DownloadSection({ isActive }: DownloadSectionProps) {
                     href={SITE_CONFIG.releasesUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="studio-btn-primary inline-flex h-11 items-center gap-2 rounded-[8px] px-5 text-[14px] font-medium"
+                    className="studio-btn-primary inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-[8px] px-5 text-[14px] font-medium"
                   >
                     <Download size={16} strokeWidth={1.5} className="icon-nudge-down" aria-hidden="true" />
                     <span>{android.cta}</span>
@@ -298,7 +298,7 @@ export function DownloadSection({ isActive }: DownloadSectionProps) {
                     href={SITE_CONFIG.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="studio-btn-secondary inline-flex h-10 items-center gap-2 rounded-[8px] px-3.5 text-[13px] font-medium"
+                    className="studio-btn-secondary inline-flex min-h-[42px] sm:min-h-0 sm:h-10 w-full sm:w-auto items-center justify-center gap-2 rounded-[8px] px-3.5 text-[13px] font-medium"
                   >
                     <span>{ios.cta}</span>
                     <ArrowUpRight size={14} strokeWidth={1.5} className="icon-nudge-up-right" aria-hidden="true" />
@@ -309,7 +309,7 @@ export function DownloadSection({ isActive }: DownloadSectionProps) {
 
             <RevealBlock isActive={isActive} delay={0.2} yOffset={16}>
               <div
-                className="hidden sm:block rounded-[16px] border p-5"
+                className="rounded-[16px] border p-4 sm:p-5"
                 style={{
                   backgroundColor: 'var(--surface-deep)',
                   borderColor: 'var(--border-hairline)',

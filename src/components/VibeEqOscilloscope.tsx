@@ -108,20 +108,20 @@ export function VibeEqOscilloscope({ isActive }: VibeEqOscilloscopeProps) {
     >
       {/* Top studio rack header */}
       <div
-        className="flex flex-wrap items-center justify-between gap-2 border-b px-4 sm:px-5 py-3"
+        className="flex flex-wrap items-center justify-between gap-2.5 border-b px-4 sm:px-5 py-3"
         style={{
           backgroundColor: 'var(--surface-deep)',
           borderColor: 'var(--border-hairline)',
         }}
       >
-        <div>
+        <div className="min-w-0">
           <p className="text-[14px] font-medium text-[var(--text-primary)]">{t.audio.eq.title}</p>
           <p className="text-[12px] text-[var(--text-muted)]">
             {activePresetCopy ? activePresetCopy.summary : t.audio.eq.subtitle}
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <span
             className="font-mono-tabular rounded-[6px] border px-2 py-1 text-[11px]"
             style={{
@@ -137,7 +137,7 @@ export function VibeEqOscilloscope({ isActive }: VibeEqOscilloscopeProps) {
             whileTap={{ scale: 0.93 }}
             onClick={() => selectPreset('flat')}
             aria-label={t.audio.eq.resetLabel}
-            className="group flex h-7 items-center gap-1 rounded-[6px] border px-2 text-[12px] transition-colors hover:bg-[var(--surface-raised)] cursor-pointer"
+            className="group flex min-h-[36px] sm:min-h-0 sm:h-7 items-center gap-1 rounded-[6px] border px-2.5 sm:px-2 text-[12px] transition-colors hover:bg-[var(--surface-raised)] cursor-pointer"
             style={{
               borderColor: 'var(--border-hairline)',
               color: 'var(--text-secondary)',
@@ -154,8 +154,8 @@ export function VibeEqOscilloscope({ isActive }: VibeEqOscilloscopeProps) {
         </div>
       </div>
 
-      {/* Preset row with shared-element gliding pill */}
-      <div className="flex flex-wrap items-center gap-1.5 px-4 sm:px-5 pt-3">
+      {/* Preset row with shared-element gliding pill (2x2 grid on mobile, inline flex on sm+) */}
+      <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-1.5 px-4 sm:px-5 pt-3">
         {t.audio.eq.presets.map((preset) => {
           const isSelected = activePreset === preset.id;
           return (
@@ -165,7 +165,7 @@ export function VibeEqOscilloscope({ isActive }: VibeEqOscilloscopeProps) {
               whileTap={{ scale: 0.96 }}
               onClick={() => selectPreset(preset.id)}
               aria-pressed={isSelected}
-              className="relative h-8 rounded-[8px] border px-3 text-[12px] font-medium transition-colors cursor-pointer"
+              className="relative flex min-h-[40px] sm:min-h-0 sm:h-8 items-center justify-center rounded-[8px] border px-3 text-[12px] font-medium transition-colors cursor-pointer"
               style={{
                 backgroundColor: 'var(--surface-raised)',
                 borderColor: 'var(--border-hairline)',
@@ -281,8 +281,31 @@ export function VibeEqOscilloscope({ isActive }: VibeEqOscilloscopeProps) {
         </div>
       </div>
 
-      {/* 5-band sliders with human sound labels */}
-      <div className="grid grid-cols-5 gap-2.5 px-4 sm:px-5 py-3.5">
+      {/* 5-band sliders: thumb-friendly full-width rows on mobile, 5-col console on sm+ */}
+      <div className="flex flex-col gap-2 px-4 py-3.5 sm:hidden">
+        {t.audio.eq.bandLabels.map((bandName, idx) => (
+          <div key={BAND_KEYS[idx]} className="flex items-center gap-3">
+            <span className="w-[74px] shrink-0 text-[12px] font-medium text-[var(--text-secondary)]">
+              {bandName}
+            </span>
+            <input
+              type="range"
+              min={-6}
+              max={6}
+              step={0.2}
+              value={gains[idx]}
+              onChange={(e) => handleBandChange(idx, Number(e.target.value))}
+              aria-label={bandName}
+              className="studio-slider h-8 flex-1"
+            />
+            <span className="font-mono-tabular w-[52px] shrink-0 text-right text-[12px] font-medium text-[var(--text-primary)]">
+              {formatDb(gains[idx])}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      <div className="hidden sm:grid grid-cols-5 gap-2.5 px-5 py-3.5">
         {t.audio.eq.bandLabels.map((bandName, idx) => (
           <div key={BAND_KEYS[idx]} className="flex flex-col items-center gap-1.5">
             <span className="font-mono-tabular text-[11px] font-medium text-[var(--text-primary)]">
@@ -305,16 +328,16 @@ export function VibeEqOscilloscope({ isActive }: VibeEqOscilloscopeProps) {
 
       {/* Bottom rack strip: gliding Loudness selector + Gapless & Crossfade */}
       <div
-        className="hidden sm:flex flex-wrap items-center justify-between gap-3 border-t px-5 py-3"
+        className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-3 border-t px-4 sm:px-5 py-3.5 sm:py-3"
         style={{
           backgroundColor: 'var(--surface-deep)',
           borderColor: 'var(--border-hairline)',
         }}
       >
-        <div className="flex items-center gap-2">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2">
           <span className="text-[11px] text-[var(--text-muted)]">{t.audio.eq.loudnessLabel}</span>
           <div
-            className="flex items-center rounded-[7px] border p-0.5"
+            className="grid grid-cols-4 sm:flex items-center rounded-[7px] border p-0.5"
             style={{
               backgroundColor: 'var(--surface-card)',
               borderColor: 'var(--border-hairline)',
@@ -328,7 +351,7 @@ export function VibeEqOscilloscope({ isActive }: VibeEqOscilloscopeProps) {
                   type="button"
                   onClick={() => setLoudness(prof.id)}
                   aria-pressed={active}
-                  className="relative rounded-[5px] px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer"
+                  className="relative flex min-h-[34px] sm:min-h-0 items-center justify-center rounded-[5px] px-2 sm:px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer"
                   style={{
                     color: active ? 'var(--text-primary)' : 'var(--text-muted)',
                   }}
@@ -342,20 +365,20 @@ export function VibeEqOscilloscope({ isActive }: VibeEqOscilloscopeProps) {
                       style={{ backgroundColor: 'var(--surface-raised)' }}
                     />
                   )}
-                  <span className="relative z-10">{prof.label}</span>
+                  <span className="relative z-10 truncate">{prof.label}</span>
                 </button>
               );
             })}
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="grid grid-cols-2 sm:flex items-center gap-2 sm:gap-3">
           <motion.button
             type="button"
             whileTap={{ scale: 0.95 }}
             onClick={() => setGapless((g) => !g)}
             aria-pressed={gapless}
-            className="inline-flex h-7 items-center gap-1.5 rounded-[6px] border px-2.5 text-[11px] font-medium transition-colors cursor-pointer"
+            className="inline-flex min-h-[38px] sm:min-h-0 sm:h-7 items-center justify-center gap-1.5 rounded-[6px] border px-2.5 text-[11px] font-medium transition-colors cursor-pointer"
             style={{
               backgroundColor: gapless ? 'var(--accent-muted)' : 'var(--surface-card)',
               borderColor: gapless ? 'var(--accent)' : 'var(--border-hairline)',
@@ -366,25 +389,25 @@ export function VibeEqOscilloscope({ isActive }: VibeEqOscilloscopeProps) {
               aria-hidden="true"
               animate={{ scale: gapless ? 1 : 0.75 }}
               transition={STUDIO_SPRING}
-              className="h-1.5 w-1.5 rounded-full"
+              className="h-1.5 w-1.5 shrink-0 rounded-full"
               style={{ backgroundColor: gapless ? 'var(--accent)' : 'var(--text-muted)' }}
             />
-            <span>{t.audio.eq.gaplessLabel}</span>
+            <span className="truncate">{t.audio.eq.gaplessLabel}</span>
           </motion.button>
 
           <motion.button
             type="button"
             whileTap={{ scale: 0.95 }}
             onClick={() => setCrossfadeSec((s) => (s >= 12 ? 2 : s + 2))}
-            className="font-mono-tabular inline-flex h-7 items-center gap-1.5 rounded-[6px] border px-2.5 text-[11px] transition-colors hover:bg-[var(--surface-raised)] cursor-pointer"
+            className="font-mono-tabular inline-flex min-h-[38px] sm:min-h-0 sm:h-7 items-center justify-center gap-1.5 rounded-[6px] border px-2.5 text-[11px] transition-colors hover:bg-[var(--surface-raised)] cursor-pointer"
             style={{
               backgroundColor: 'var(--surface-card)',
               borderColor: 'var(--border-hairline)',
               color: 'var(--text-secondary)',
             }}
           >
-            <span>{t.audio.eq.crossfadeLabel}</span>
-            <span className="inline-flex min-w-[26px] justify-end overflow-hidden" style={{ color: 'var(--accent)' }}>
+            <span className="truncate">{t.audio.eq.crossfadeLabel}</span>
+            <span className="inline-flex min-w-[26px] shrink-0 justify-end overflow-hidden" style={{ color: 'var(--accent)' }}>
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
                   key={crossfadeSec}

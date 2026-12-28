@@ -31,7 +31,7 @@ export function SyncPrivacyTabs({ activeId, onChangeTab }: SyncPrivacyTabsProps)
     <div
       role="tablist"
       aria-label={t.privacy.headline}
-      className="inline-grid grid-cols-3 rounded-[10px] border p-1"
+      className="grid w-full grid-cols-3 sm:inline-grid sm:w-auto rounded-[10px] border p-1"
       style={{
         backgroundColor: 'var(--surface-card)',
         borderColor: 'var(--border-hairline)',
@@ -48,7 +48,7 @@ export function SyncPrivacyTabs({ activeId, onChangeTab }: SyncPrivacyTabsProps)
             whileTap={{ scale: 0.97 }}
             aria-selected={isSelected}
             onClick={() => onChangeTab(tab.id)}
-            className="relative flex h-9 items-center justify-center gap-2 rounded-[7px] px-3 text-[13px] font-medium transition-colors cursor-pointer"
+            className="relative flex min-h-[52px] sm:min-h-0 sm:h-9 flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 rounded-[7px] px-1.5 sm:px-3 py-1.5 sm:py-0 text-center text-[11px] sm:text-[13px] font-medium leading-tight transition-colors cursor-pointer"
             style={{
               color: isSelected ? 'var(--text-primary)' : 'var(--text-secondary)',
             }}
@@ -65,11 +65,11 @@ export function SyncPrivacyTabs({ activeId, onChangeTab }: SyncPrivacyTabsProps)
             <Icon
               size={14}
               strokeWidth={1.5}
-              className="relative z-10"
+              className="relative z-10 shrink-0"
               style={{ color: isSelected ? 'var(--accent)' : 'var(--text-muted)' }}
               aria-hidden="true"
             />
-            <span className="relative z-10 truncate">{tab.label}</span>
+            <span className="relative z-10">{tab.label}</span>
           </motion.button>
         );
       })}
@@ -107,7 +107,7 @@ export function SyncPrivacyInspector({ activeId, isActive }: SyncPrivacyInspecto
         >
           {/* Left pane: Live Data-Flow Topology with animated signal pulse */}
           <div
-            className="flex flex-col justify-between p-5 sm:p-6 lg:col-span-5 lg:border-r"
+            className="flex flex-col justify-between border-b lg:border-b-0 lg:border-r p-4 sm:p-6 lg:col-span-5"
             style={{
               backgroundColor: 'var(--surface-deep)',
               borderColor: 'var(--border-hairline)',
@@ -178,7 +178,7 @@ export function SyncPrivacyInspector({ activeId, isActive }: SyncPrivacyInspecto
 
             {/* Playlist importers strip */}
             <div
-              className="mt-5 hidden lg:block border-t pt-4"
+              className="mt-4 lg:mt-5 border-t pt-3.5 lg:pt-4"
               style={{ borderColor: 'var(--border-hairline)' }}
             >
               <p className="text-[11px] text-[var(--text-muted)]">{t.privacy.importersLabel}</p>
@@ -200,9 +200,9 @@ export function SyncPrivacyInspector({ activeId, isActive }: SyncPrivacyInspecto
           </div>
 
           {/* Right pane: Mode details, specs, and guarantees */}
-          <div className="flex flex-col justify-between p-5 sm:p-6 lg:col-span-7">
+          <div className="flex flex-col justify-between p-4 sm:p-6 lg:col-span-7">
             <div>
-              <h3 className="text-[18px] sm:text-[21px] font-medium text-[var(--text-primary)]">
+              <h3 className="text-[17px] sm:text-[21px] font-medium text-[var(--text-primary)]">
                 {activeTab.headline}
               </h3>
               <p className="mt-2 text-[14px] leading-relaxed text-[var(--text-secondary)]">
@@ -210,7 +210,7 @@ export function SyncPrivacyInspector({ activeId, isActive }: SyncPrivacyInspecto
               </p>
 
               <div
-                className="mt-5 divide-y rounded-[10px] border"
+                className="mt-4 sm:mt-5 divide-y rounded-[10px] border"
                 style={{
                   backgroundColor: 'var(--surface-deep)',
                   borderColor: 'var(--border-hairline)',
@@ -219,13 +219,13 @@ export function SyncPrivacyInspector({ activeId, isActive }: SyncPrivacyInspecto
                 {activeTab.specs.map((spec) => (
                   <div
                     key={spec.label}
-                    className="flex items-center justify-between gap-4 px-4 py-2.5 sm:py-3"
+                    className="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4 px-3.5 sm:px-4 py-2.5 sm:py-3"
                     style={{ borderColor: 'var(--border-hairline)' }}
                   >
                     <span className="text-[12px] sm:text-[13px] text-[var(--text-muted)]">
                       {spec.label}
                     </span>
-                    <span className="font-mono-tabular text-right text-[12px] sm:text-[13px] font-medium text-[var(--text-primary)]">
+                    <span className="font-mono-tabular sm:text-right text-[12px] sm:text-[13px] font-medium text-[var(--text-primary)]">
                       {spec.value}
                     </span>
                   </div>
@@ -233,7 +233,7 @@ export function SyncPrivacyInspector({ activeId, isActive }: SyncPrivacyInspecto
               </div>
             </div>
 
-            <ul className="mt-5 hidden sm:flex flex-col gap-2.5">
+            <ul className="mt-4 sm:mt-5 flex flex-col gap-2.5">
               {activeTab.guarantees.map((item, idx) => (
                 <motion.li
                   key={item}

@@ -25,11 +25,11 @@ export function LyricsDiscoverySection({ isActive }: LyricsDiscoverySectionProps
       aria-labelledby="lyrics-heading"
       className="viewport-slide slide-canvas-lit"
     >
-      {/* Full-height edge-to-edge 50/50 split on desktop */}
+      {/* Full-height edge-to-edge 50/50 split on desktop; stacked with clean rhythm on mobile */}
       <div className="slide-inner-split grid-cols-1 lg:grid-cols-2">
-        {/* Left half: recessed chamber holding the interactive Lyrics & Shazam stage */}
+        {/* Left half on desktop (below explanation on mobile): recessed Lyrics & Shazam stage */}
         <div
-          className="order-2 lg:order-1 flex items-center justify-center px-4 sm:px-8 lg:px-12 py-4 lg:py-8 lg:border-r"
+          className="order-2 lg:order-1 flex items-center justify-center border-t lg:border-t-0 lg:border-r px-4 sm:px-8 lg:px-12 py-7 sm:py-9 lg:py-8"
           style={{
             backgroundColor: 'var(--surface-deep)',
             borderColor: 'var(--border-hairline)',
@@ -40,8 +40,8 @@ export function LyricsDiscoverySection({ isActive }: LyricsDiscoverySectionProps
           </RevealBlock>
         </div>
 
-        {/* Right half: staggered explanation + 7-script & lyric capability chips */}
-        <div className="order-1 lg:order-2 flex items-center justify-center px-4 sm:px-8 lg:px-12 py-4 lg:py-8">
+        {/* Right half on desktop (top on mobile): staggered explanation + 7-script & lyric chips */}
+        <div className="order-1 lg:order-2 flex items-center justify-center px-4 sm:px-8 lg:px-12 py-7 sm:py-9 lg:py-8">
           <div className="w-full max-w-[560px]">
             <RevealBlock isActive={isActive} delay={0.02} yOffset={18}>
               <h2 id="lyrics-heading" className="heading-section">
@@ -51,7 +51,7 @@ export function LyricsDiscoverySection({ isActive }: LyricsDiscoverySectionProps
             </RevealBlock>
 
             <dl
-              className="mt-5 hidden lg:block divide-y border-t border-b"
+              className="mt-5 block divide-y border-t border-b"
               style={{ borderColor: 'var(--border-hairline)' }}
             >
               {t.lyrics.highlights.map((item, idx) => (
@@ -75,7 +75,7 @@ export function LyricsDiscoverySection({ isActive }: LyricsDiscoverySectionProps
 
             {/* Scripts & lyric tools strip */}
             <RevealBlock isActive={isActive} delay={0.22} yOffset={12}>
-              <div className="mt-5 hidden sm:grid grid-cols-2 gap-4">
+              <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <p className="text-[11px] font-medium text-[var(--text-muted)]">
                     {t.lyrics.scriptsLabel}

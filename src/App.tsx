@@ -9,9 +9,10 @@ import { AudioEngineSection } from './sections/AudioEngineSection';
 import { LyricsDiscoverySection } from './sections/LyricsDiscoverySection';
 import { PrivacySyncSection } from './sections/PrivacySyncSection';
 import { DownloadSection } from './sections/DownloadSection';
+import { FaqSection } from './sections/FaqSection';
 import { ContactFooterSection } from './sections/ContactFooterSection';
 
-const SECTION_IDS = ['hero', 'audio', 'lyrics', 'privacy', 'download', 'contact'] as const;
+const SECTION_IDS = ['hero', 'audio', 'lyrics', 'privacy', 'download', 'faq', 'contact'] as const;
 
 function LandingShell() {
   const { t } = useLanguage();
@@ -25,43 +26,62 @@ function LandingShell() {
     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, []);
 
-  // Track which full-viewport slide is active + continuous scroll progress for top progress rail
+  // Track active section reliably across both 100dvh desktop snap slides and taller fluid mobile sections
   useEffect(() => {
     const root = containerRef.current;
     if (!root) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.45) {
-            setActiveSection(entry.target.id);
-          }
-        }
-      },
-      { root, threshold: [0.45, 0.65] },
-    );
+    const updateScrollState = () => {
+      const maxScroll = root.scrollHeight - root.clientHeight;
+      if (maxScroll > 0) {
+        setScrollProgress(Math.min(1, Math.max(0, root.scrollTop / maxScroll)));
+      }
 
-    for (const id of SECTION_IDS) {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    }
+      const rootRect = root.getBoundingClientRect();
+      const focusY = rootRect.top + rootRect.height * 0.38;
+      let bestId: string = SECTION_IDS[0];
+      let bestVisible = -1;
+
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+
+        if (rect.top <= focusY && rect.bottom >= focusY) {
+          bestId = id;
+          bestVisible = Number.POSITIVE_INFINITY;
+          break;
+        }
+
+        const visible = Math.max(
+          0,
+          Math.min(rect.bottom, rootRect.bottom) - Math.max(rect.top, rootRect.top),
+        );
+        if (visible > bestVisible) {
+          bestVisible = visible;
+          bestId = id;
+        }
+      }
+
+      setActiveSection((prev) => (prev === bestId ? prev : bestId));
+    };
 
     let rafId: number | null = null;
-    const handleScroll = () => {
+    const handleScrollOrResize = () => {
       if (rafId !== null) return;
       rafId = window.requestAnimationFrame(() => {
         rafId = null;
-        const maxScroll = root.scrollHeight - root.clientHeight;
-        if (maxScroll > 0) {
-          setScrollProgress(Math.min(1, Math.max(0, root.scrollTop / maxScroll)));
-        }
+        updateScrollState();
       });
     };
 
-    root.addEventListener('scroll', handleScroll, { passive: true });
+    updateScrollState();
+    root.addEventListener('scroll', handleScrollOrResize, { passive: true });
+    window.addEventListener('resize', handleScrollOrResize, { passive: true });
+
     return () => {
-      observer.disconnect();
-      root.removeEventListener('scroll', handleScroll);
+      root.removeEventListener('scroll', handleScrollOrResize);
+      window.removeEventListener('resize', handleScrollOrResize);
       if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
   }, []);
@@ -123,6 +143,7 @@ function LandingShell() {
         <LyricsDiscoverySection isActive={activeSection === 'lyrics'} />
         <PrivacySyncSection isActive={activeSection === 'privacy'} />
         <DownloadSection isActive={activeSection === 'download'} />
+        <FaqSection isActive={activeSection === 'faq'} onContact={() => scrollToSection('contact')} />
         <ContactFooterSection isActive={activeSection === 'contact'} />
       </main>
     </>

@@ -30,7 +30,7 @@ export function PrivacySyncSection({ isActive }: PrivacySyncSectionProps) {
             <p className="body-lead mt-2">{t.privacy.subtitle}</p>
           </RevealBlock>
 
-          <RevealBlock isActive={isActive} delay={0.08} yOffset={14} className="shrink-0">
+          <RevealBlock isActive={isActive} delay={0.08} yOffset={14} className="w-full sm:w-auto shrink-0">
             <SyncPrivacyTabs activeId={activeId} onChangeTab={setActiveId} />
           </RevealBlock>
         </div>
