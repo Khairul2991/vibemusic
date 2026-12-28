@@ -260,54 +260,9 @@ export function DownloadSection({ isActive }: DownloadSectionProps) {
             </div>
           </RevealBlock>
 
-          {/* Right 5 cols: iOS status + 3-step install timeline */}
+          {/* Right 5 cols: compact 3-step install list + sleek single-block iOS status row */}
           <div className="flex flex-col justify-between gap-4 lg:col-span-5">
-            <RevealBlock isActive={isActive} delay={0.14} yOffset={18}>
-              <div
-                className="interactive-surface rounded-[16px] border p-5"
-                style={{
-                  backgroundColor: 'var(--surface-card)',
-                  borderColor: 'var(--border-hairline)',
-                }}
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="text-[17px] font-medium text-[var(--text-primary)]">{ios.title}</h3>
-                  <div className="flex items-center gap-2">
-                    <span
-                      className="rounded-[6px] border px-2 py-0.5 text-[11px] font-medium"
-                      style={{
-                        backgroundColor: 'var(--surface-raised)',
-                        borderColor: 'var(--border-hairline)',
-                        color: 'var(--text-secondary)',
-                      }}
-                    >
-                      {ios.status}
-                    </span>
-                    <span className="font-mono-tabular text-[11px] text-[var(--text-muted)]">
-                      {ios.requirement}
-                    </span>
-                  </div>
-                </div>
-
-                <p className="mt-2 text-[13px] leading-relaxed text-[var(--text-secondary)]">
-                  {ios.summary}
-                </p>
-
-                <div className="mt-3.5">
-                  <a
-                    href={SITE_CONFIG.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="studio-btn-secondary inline-flex min-h-[42px] sm:min-h-0 sm:h-10 w-full sm:w-auto items-center justify-center gap-2 rounded-[8px] px-3.5 text-[13px] font-medium"
-                  >
-                    <span>{ios.cta}</span>
-                    <ArrowUpRight size={14} strokeWidth={1.5} className="icon-nudge-up-right" aria-hidden="true" />
-                  </a>
-                </div>
-              </div>
-            </RevealBlock>
-
-            <RevealBlock isActive={isActive} delay={0.2} yOffset={16}>
+            <RevealBlock isActive={isActive} delay={0.14} yOffset={16}>
               <div
                 className="rounded-[16px] border p-4 sm:p-5"
                 style={{
@@ -318,11 +273,11 @@ export function DownloadSection({ isActive }: DownloadSectionProps) {
                 <p className="text-[13px] font-medium text-[var(--text-primary)]">
                   {t.download.stepsTitle}
                 </p>
-                <ol className="mt-3 flex flex-col gap-3">
-                  {t.download.steps.map((step, idx) => (
-                    <li key={step.title} className="flex items-start gap-3">
+                <ol className="mt-3 flex flex-col gap-2.5">
+                  {t.download.steps.map((stepText, idx) => (
+                    <li key={stepText} className="flex items-center gap-3">
                       <span
-                        className="font-mono-tabular mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-[6px] border text-[12px] font-medium"
+                        className="font-mono-tabular flex h-6 w-6 shrink-0 items-center justify-center rounded-[6px] border text-[12px] font-medium"
                         style={{
                           backgroundColor: 'var(--surface-card)',
                           borderColor: 'var(--border-hairline)',
@@ -331,17 +286,51 @@ export function DownloadSection({ isActive }: DownloadSectionProps) {
                       >
                         {idx + 1}
                       </span>
-                      <div>
-                        <p className="text-[13px] font-medium text-[var(--text-primary)]">
-                          {step.title}
-                        </p>
-                        <p className="mt-0.5 text-[12px] leading-snug text-[var(--text-muted)]">
-                          {step.detail}
-                        </p>
-                      </div>
+                      <span className="text-[13px] text-[var(--text-secondary)]">
+                        {stepText}
+                      </span>
                     </li>
                   ))}
                 </ol>
+              </div>
+            </RevealBlock>
+
+            <RevealBlock isActive={isActive} delay={0.18} yOffset={16}>
+              <div
+                className="interactive-surface flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-[16px] border p-4 sm:p-5"
+                style={{
+                  backgroundColor: 'var(--surface-card)',
+                  borderColor: 'var(--border-hairline)',
+                }}
+              >
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="text-[15px] font-medium text-[var(--text-primary)]">{ios.title}</h3>
+                    <span
+                      className="rounded-[6px] border px-2 py-0.5 text-[11px] font-medium"
+                      style={{
+                        backgroundColor: 'var(--surface-raised)',
+                        borderColor: 'var(--border-hairline)',
+                        color: 'var(--text-secondary)',
+                      }}
+                    >
+                      {ios.status}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-[12px] text-[var(--text-muted)]">
+                    {ios.requirement} · {ios.summary}
+                  </p>
+                </div>
+
+                <a
+                  href={SITE_CONFIG.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="studio-btn-secondary inline-flex min-h-[40px] sm:min-h-0 sm:h-9 shrink-0 items-center justify-center gap-1.5 rounded-[8px] px-3.5 text-[12px] font-medium"
+                >
+                  <span>{ios.cta}</span>
+                  <ArrowUpRight size={14} strokeWidth={1.5} className="icon-nudge-up-right" aria-hidden="true" />
+                </a>
               </div>
             </RevealBlock>
           </div>

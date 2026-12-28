@@ -18,44 +18,48 @@ export function AudioEngineSection({ isActive }: AudioEngineSectionProps) {
       <div aria-hidden="true" className="studio-grid-overlay" />
 
       <div className="slide-inner">
-        <div className="grid grid-cols-1 items-center gap-5 sm:gap-7 lg:grid-cols-12 lg:gap-12">
-          {/* Left column: staggered headline & feature list */}
-          <div className="lg:col-span-5">
-            <RevealBlock isActive={isActive} delay={0.02} yOffset={18}>
+        {/* Visual-first on mobile (Title -> VibeEQ -> 3 concise lines); balanced 2-col on desktop */}
+        <div className="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-6">
+          <div className="lg:col-span-5 lg:row-start-1 lg:self-end">
+            <RevealBlock isActive={isActive} delay={0.02} yOffset={16}>
               <h2 id="audio-heading" className="heading-section">
                 {t.audio.headline}
               </h2>
-              <p className="body-lead mt-3">{t.audio.subtitle}</p>
+              <p className="body-lead mt-2.5">{t.audio.subtitle}</p>
             </RevealBlock>
-
-            <dl
-              className="mt-5 sm:mt-6 block divide-y border-t border-b"
-              style={{ borderColor: 'var(--border-hairline)' }}
-            >
-              {t.audio.features.map((feat, idx) => (
-                <RevealBlock
-                  key={feat.title}
-                  isActive={isActive}
-                  delay={0.08 + idx * 0.055}
-                  yOffset={14}
-                  className="py-3 sm:py-3.5"
-                  style={{ borderColor: 'var(--border-hairline)' }}
-                >
-                  <dt className="text-[14px] sm:text-[15px] font-medium text-[var(--text-primary)]">
-                    {feat.title}
-                  </dt>
-                  <dd className="mt-1 text-[13px] leading-relaxed text-[var(--text-secondary)]">
-                    {feat.detail}
-                  </dd>
-                </RevealBlock>
-              ))}
-            </dl>
           </div>
 
-          {/* Right column: wide morphing VibeEQ rack */}
-          <RevealBlock isActive={isActive} delay={0.12} yOffset={22} className="lg:col-span-7">
+          <RevealBlock
+            isActive={isActive}
+            delay={0.08}
+            yOffset={20}
+            className="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:self-center"
+          >
             <VibeEqOscilloscope isActive={isActive} />
           </RevealBlock>
+
+          <dl
+            className="divide-y border-t border-b lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:self-start"
+            style={{ borderColor: 'var(--border-hairline)' }}
+          >
+            {t.audio.features.map((feat, idx) => (
+              <RevealBlock
+                key={feat.title}
+                isActive={isActive}
+                delay={0.1 + idx * 0.045}
+                yOffset={12}
+                className="py-2.5 sm:py-3"
+                style={{ borderColor: 'var(--border-hairline)' }}
+              >
+                <dt className="text-[14px] font-medium text-[var(--text-primary)]">
+                  {feat.title}
+                </dt>
+                <dd className="mt-0.5 text-[13px] leading-snug text-[var(--text-secondary)]">
+                  {feat.detail}
+                </dd>
+              </RevealBlock>
+            ))}
+          </dl>
         </div>
       </div>
     </section>

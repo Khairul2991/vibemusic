@@ -233,23 +233,27 @@ export function VibeEqOscilloscope({ isActive }: VibeEqOscilloscopeProps) {
               />
             ))}
 
-            {/* 24-band breathing spectrum meter bars (pauses automatically when offscreen) */}
+            {/* 24-band breathing spectrum meter bars anchored cleanly to the bottom baseline */}
             {spectrumBars.map((bar, idx) => (
-              <motion.rect
+              <rect
                 key={idx}
                 x={bar.x}
+                y={bar.y}
                 width="10"
+                height={bar.h}
                 rx="2"
                 fill="var(--surface-raised)"
                 className={isActive ? 'spectrum-bar-live' : 'spectrum-bar-paused'}
-                style={{ animationDelay: `${bar.delayMs}ms` }}
-                animate={{ y: bar.y, height: bar.h }}
-                transition={STUDIO_SPRING}
+                style={{
+                  animationDelay: `${bar.delayMs}ms`,
+                  transition: 'y 280ms var(--ease-studio), height 280ms var(--ease-studio)',
+                }}
               />
             ))}
 
             {/* Quiet translucent fill morphing under EQ curve */}
             <motion.path
+              initial={false}
               animate={{ d: areaPath }}
               transition={STUDIO_SPRING}
               fill="var(--accent-muted)"
@@ -257,6 +261,7 @@ export function VibeEqOscilloscope({ isActive }: VibeEqOscilloscopeProps) {
 
             {/* Crisp 2.2px sky-blue morphing curve */}
             <motion.path
+              initial={false}
               animate={{ d: curvePath }}
               transition={STUDIO_SPRING}
               fill="none"
@@ -269,6 +274,7 @@ export function VibeEqOscilloscope({ isActive }: VibeEqOscilloscopeProps) {
             {points.map((pt, idx) => (
               <motion.circle
                 key={BAND_KEYS[idx]}
+                initial={false}
                 animate={{ cx: pt.x, cy: pt.y }}
                 transition={STUDIO_SPRING}
                 r="4.8"

@@ -94,7 +94,7 @@
   position: relative;
   width: 100%;
   height: auto;
-  min-height: 100dvh;
+  min-height: 0;
   max-height: none;
   padding-top: var(--nav-offset);
   display: flex;
@@ -103,6 +103,10 @@
   overflow-y: visible;
   background-color: var(--surface-base);
   border-bottom: 1px solid var(--border-hairline);
+}
+
+#hero.viewport-slide {
+  min-height: 100dvh;
 }
 
 .viewport-slide:last-of-type {
@@ -142,16 +146,16 @@
   mask-image: radial-gradient(ellipse 85% 80% at 50% 48%, #000 35%, transparent 92%);
 }
 
-/* Wider architectural frames: natural vertical rhythm on mobile, exact viewport height on desktop */
+/* Wider architectural frames: generous mobile breathing room, exact viewport height on desktop */
 .slide-inner {
   position: relative;
   z-index: 10;
   width: 100%;
   max-width: 1360px;
   height: auto;
-  min-height: calc(100dvh - var(--nav-offset));
+  min-height: 0;
   margin: 0 auto;
-  padding: 28px 16px 36px;
+  padding: 40px 16px 48px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -163,13 +167,13 @@
   width: 100%;
   max-width: 1360px;
   height: auto;
-  min-height: calc(100dvh - var(--nav-offset));
+  min-height: 0;
   margin: 0 auto;
-  padding: 24px 16px 0;
+  padding: 32px 16px 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 24px;
+  gap: 28px;
 }
 
 .slide-inner-split {
@@ -177,17 +181,17 @@
   z-index: 10;
   width: 100%;
   height: auto;
-  min-height: calc(100dvh - var(--nav-offset));
+  min-height: 0;
   display: grid;
 }
 
 @media (min-width: 640px) {
   .slide-inner {
-    padding: 36px 28px 44px;
+    padding: 44px 28px 52px;
   }
 
   .slide-inner-framed {
-    padding: 32px 28px 0;
+    padding: 36px 28px 0;
   }
 }
 

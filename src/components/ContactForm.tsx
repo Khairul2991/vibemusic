@@ -254,7 +254,7 @@ export function ContactForm({ presetSubject }: ContactFormProps) {
           id="contact-message"
           name="message"
           required
-          rows={4}
+          rows={3}
           value={message}
           onChange={(e) => {
             const val = e.target.value;

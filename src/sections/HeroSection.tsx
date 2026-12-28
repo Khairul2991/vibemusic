@@ -64,18 +64,18 @@ export function HeroSection({ isActive, onExplore }: HeroSectionProps) {
       </div>
 
       {/* Full-height framed layout */}
-      <div className="slide-inner-framed">
+      <div className="slide-inner-framed pb-8 md:pb-0">
         <div className="my-auto grid grid-cols-1 items-center gap-6 sm:gap-7 lg:grid-cols-12 lg:gap-12">
           {/* Left column: staggered headline, lead copy, and tactile CTAs */}
           <div className="lg:col-span-7">
             <RevealBlock isActive={isActive} delay={0.02} yOffset={20}>
-              <h1 id="hero-heading" className="heading-hero max-w-[18ch]">
+              <h1 id="hero-heading" className="heading-hero max-w-[16ch]">
                 {t.hero.headline}
               </h1>
             </RevealBlock>
 
             <RevealBlock isActive={isActive} delay={0.09} yOffset={16}>
-              <p className="body-lead mt-3.5 sm:mt-5">{t.hero.subtitle}</p>
+              <p className="body-lead mt-3 sm:mt-4">{t.hero.subtitle}</p>
             </RevealBlock>
 
             <RevealBlock isActive={isActive} delay={0.16} yOffset={14}>
@@ -113,22 +113,8 @@ export function HeroSection({ isActive, onExplore }: HeroSectionProps) {
           </RevealBlock>
         </div>
 
-        {/* Full-width docked bottom spec rail (5-col desktop, compact 2x2 mobile grid) */}
+        {/* Full-width docked bottom spec rail on desktop/tablet (omitted on mobile to keep hero clean) */}
         <RevealBlock isActive={isActive} delay={0.22} yOffset={12}>
-          <div
-            className="grid grid-cols-2 gap-x-4 gap-y-3 border-t py-4 md:hidden"
-            style={{ borderColor: 'var(--border-hairline)' }}
-          >
-            {t.hero.bottomSpecs.slice(0, 4).map((spec) => (
-              <div key={spec.label} className="min-w-0">
-                <p className="text-[11px] text-[var(--text-muted)]">{spec.label}</p>
-                <p className="font-mono-tabular mt-0.5 text-[12px] font-medium leading-snug text-[var(--text-primary)]">
-                  {spec.value}
-                </p>
-              </div>
-            ))}
-          </div>
-
           <div
             className="hidden md:grid grid-cols-5 divide-x border-t py-3.5"
             style={{ borderColor: 'var(--border-hairline)' }}

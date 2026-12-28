@@ -25,7 +25,6 @@ export interface PrivacyTabCopy {
   flowTitle: string;
   flowNodes: PrivacyFlowNode[];
   specs: { label: string; value: string }[];
-  guarantees: string[];
 }
 
 export interface FaqItemCopy {
@@ -105,9 +104,7 @@ export interface Dictionary {
   lyrics: {
     headline: string;
     subtitle: string;
-    highlights: { title: string; detail: string }[];
     scriptsLabel: string;
-    capabilitiesLabel: string;
     capabilities: string[];
     stage: {
       sourceLabel: string;
@@ -158,10 +155,9 @@ export interface Dictionary {
       requirement: string;
       summary: string;
       cta: string;
-      highlights: string[];
     };
     stepsTitle: string;
-    steps: { title: string; detail: string }[];
+    steps: string[];
   };
   faq: {
     headline: string;
@@ -176,9 +172,6 @@ export interface Dictionary {
     directEmailLabel: string;
     copyEmail: string;
     copiedEmail: string;
-    githubLabel: string;
-    githubLinkText: string;
-    helperNote: string;
     topicsLabel: string;
     topics: { label: string; subject: string }[];
     form: {
