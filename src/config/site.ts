@@ -5,7 +5,7 @@ export const SITE_CONFIG = {
   contactEmail: 'auni4040@gmail.com',
   androidMinVersion: 'Android 7.0+ (API 24)',
   iosMinVersion: 'iOS 15.0+',
-  versionLabel: 'v1.4.0',
+  versionLabel: 'v1.5.0',
 } as const;
 
 export function buildMailtoHref(params: {

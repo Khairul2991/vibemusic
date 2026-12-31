@@ -249,7 +249,7 @@ export const id: Dictionary = {
       title: 'Android',
       status: 'Tersedia sekarang',
       requirement: 'Android 7.0+',
-      releaseMeta: 'Gratis · v1.4.0',
+      releaseMeta: 'Gratis · v1.5.0',
       summary: 'Pemutaran layar mati, Android Auto, dan 4 widget layar utama.',
       cta: 'Unduh APK Android',
       highlights: [
