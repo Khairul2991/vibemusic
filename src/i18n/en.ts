@@ -249,7 +249,7 @@ export const en: Dictionary = {
       title: 'Android',
       status: 'Available now',
       requirement: 'Android 7.0+',
-      releaseMeta: 'Free · v1.6.0',
+      releaseMeta: 'Free · v1.7.0',
       summary: 'Background play, Android Auto, and 4 home screen widgets.',
       cta: 'Download Android APK',
       highlights: [
